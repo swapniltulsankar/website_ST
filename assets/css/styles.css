@@ -720,3 +720,11 @@ body { font-size: 1.04rem; }
 .burger { border-radius: 0; }
 .theme-toggle__track { border-radius: 0; }
 .theme-toggle__thumb { border-radius: 0; }
+
+/* Beyond the boardroom: photo on the right */
+@media (min-width: 961px) {
+  .people__grid { grid-template-columns: 1.25fr .75fr; }
+  .people__standing { order: 2; }
+}
+.people__standing figcaption { top: auto; bottom: 1rem; }
+.people__standing figcaption span { color: #f3c1c9; }
