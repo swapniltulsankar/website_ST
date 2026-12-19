@@ -1,0 +1,502 @@
+/* Swapnil Tulsankar – Portfolio interactions (no dependencies) */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------------- data ---------------- */
+  var PROJECTS = [
+    {
+      id: 'restructure', cat: 'od', tag: 'Org design', org: 'Pidilite',
+      metric: '22 → 9', metricLabel: 'grades',
+      title: 'Organisation re-structuring & work levels',
+      summary: 'Compressed a 22-grade hierarchy into 9 to build a flatter, more effective organisation.',
+      context: 'As Pidilite grew, its organisational hierarchy had become tall and slow. Leadership wanted a leaner structure without disrupting a large, established workforce.',
+      approach: ['Practice lead for the benchmarking project, evaluating every job role against industry norms and best practice using a Position Evaluation Method.', 'Built simple, home-crafted formulas to challenge the legacy structure with data.', 'Ran the full change management programme to redefine Pidilite Work Levels across the organisation.', 'Process owner for the Position Hierarchy approach, mapping employee master data to the new structure.'],
+      impact: ['22 grades compressed to 9.', 'Manpower planning norms set at organisation level through benchmarking.', 'Paired with wage rationalisation in a heavily analytical project.']
+    },
+    {
+      id: 'abs', cat: 'od', tag: 'Org design', org: 'Radhakrishna Foodland',
+      metric: 'Account', metricLabel: 'based structure',
+      title: 'Account-Based Structure for a service business',
+      summary: 'Redesigned the organisation around clients, a model drawn from service and hospitality.',
+      context: 'A multi-unit food services business needed its structure to mirror what each client needed, while holding unit margins.',
+      approach: ['Designed an Account-Based Structure aligned to client requirements.', 'Took accountability for unit and corporate manpower cost as levers of gross margin.', 'Chartered the Annual Operating Plan with a 4E framework.'],
+      impact: ['Structure linked directly to client service and unit profitability.', 'Manpower cost managed as a margin driver, not an overhead.']
+    },
+    {
+      id: 'covid', cat: 'talent', tag: 'Crisis leadership', org: 'Bisleri',
+      metric: 'FY 20–21', metricLabel: 'COVID people strategy',
+      title: 'People strategy through COVID',
+      summary: 'Partnered the promoter, directors and CEO to keep people safe and the business running.',
+      context: 'COVID hit within weeks of joining Bisleri as Head of HR, with a national sales and manufacturing workforce of 2,400+ on-roll employees.',
+      approach: ['Chartered the people agenda in the annual business plan: manpower planning and talent deployment.', 'Designed customised COVID-19 insurance and HR policies covering on-roll and off-roll employees.', 'Re-aligned sales and field teams on a "Son of Soil" principle.', 'Ran virtual engagement: mindfulness sessions with an international coach, Art of Living, virtual recognition and celebrations.'],
+      impact: ['A young management trainee programme helped maintain sales turnover and business continuity.', 'Performance variable pay moved from quarterly to annual payouts.']
+    },
+    {
+      id: 'intern', cat: 'talent', tag: 'Talent', org: 'Bisleri',
+      metric: '200+', metricLabel: 'interns deployed',
+      title: '“Bisleri ki Internashala”',
+      summary: 'A first in FMCG: interns placed by PIN-code mapping to support peak-season sales.',
+      context: 'Peak season demand needed more feet on the street, with local market knowledge, at a time when hiring was hard.',
+      approach: ['Mapped interns to markets by PIN code so they were local to the territory they served.', 'Built a sales internship module with the market development team.', 'Positioned the programme as a sourcing pipeline for future field talent.'],
+      impact: ['200+ interns deployed across India.', 'Better reach and an edge in market during peak business seasons.']
+    },
+    {
+      id: 'rise', cat: 'talent', tag: 'Leadership', org: 'Bisleri',
+      metric: 'RISE', metricLabel: 'MDP & succession',
+      title: 'Project RISE: leadership development',
+      summary: 'A management development programme for succession planning and capability building.',
+      context: 'Growth across categories needed a bench of ready leaders and sharper functional competencies.',
+      approach: ['Designed Project RISE, an MDP tied to functional competencies.', 'Built IDPs on the 70-20-10 model.', 'Designed assessment and development centres with external training partners.', 'Led inclusion and diversity, deploying women in sales across GT, MT and customer care.'],
+      impact: ['Succession pipeline for critical roles.', 'Capability development linked to business growth.']
+    },
+    {
+      id: 'hipo', cat: 'talent', tag: 'Talent analytics', org: 'Pidilite',
+      metric: '9-grid', metricLabel: 'talent mapping',
+      title: 'Key talent identification & Hi-Po dashboard',
+      summary: 'Identified, developed and tracked high-potentials with a monthly analytics dashboard.',
+      context: 'Succession planning needed objective identification of key talent and visibility for the executive team.',
+      approach: ['Assessed talent on Judgement, Drive and Influence competencies.', 'Mapped talent on a 9-grid for succession.', 'Used the LMS to run skill-gap analysis and map learning interventions for Hi-Pos.', 'Built a monthly dashboard of Hi-Po KPIs.'],
+      impact: ['Actionable insight for succession and targeted development at executive level.', 'IDPs and assessment centres on Pidilite-specific competencies.']
+    },
+    {
+      id: 'academy', cat: 'talent', tag: 'Learning', org: 'Pidilite',
+      metric: 'TSI → RSM', metricLabel: 'sales academy',
+      title: 'Virtual Sales Academy & SEEDS e-learning',
+      summary: 'A developmental pathway for the sales force, from territory sales to regional management.',
+      context: 'A large field sales team needed consistent capability building across levels and geographies.',
+      approach: ['Owned the full L&D cycle from training needs analysis to evaluation.', 'Designed the Sales Academy and an e-learning curriculum from TSI to RSM.', 'Ran focus groups to build cadre-wise learning plans with B-school faculty.', 'Process owner for e-learning and m-learning.'],
+      impact: ['Structured sales development pathway.', 'L&D strategy linked to line managers\' goals.']
+    },
+    {
+      id: 'hrms', cat: 'digital', tag: 'HR digital', org: 'Four organisations',
+      metric: '4', metricLabel: 'HRMS roll-outs',
+      title: 'HRMS evaluation & implementation',
+      summary: 'Evaluated and deployed a fit-for-purpose HRMS in every role since 2006.',
+      context: 'Each organisation needed systems that matched its scale and processes, on web and mobile.',
+      approach: ['SAP HR at Reliance Energy (2006).', 'SuccessFactors, four strategic modules in eight months, then Formula HR at Pidilite (2015).', 'Darwinbox at Bisleri (2020).', 'Eazework at Radhakrishna Foodland (2023).', 'Designed end-to-end integration: data flows, process-to-application mapping and a common data object model.'],
+      impact: ['HR moved to the front of business discussions.', 'Customised HRMS deployed to business specifications on web and mobile.']
+    },
+    {
+      id: 'bot', cat: 'digital', tag: 'HR digital', org: 'Pidilite & beyond',
+      metric: '2 FTE', metricLabel: 'monthly cost saved',
+      title: 'AI HR chatbot',
+      summary: 'Rolled out AI-based HR chatbots for employee queries across HR processes.',
+      context: 'Routine employee queries consumed HR capacity that could go to higher-value work.',
+      approach: ['Deployed an AI-based HR chatbot at organisation level.', 'Built HR SOPs and workflows as part of process implementation.', 'Employee champion for Facebook @ Work (Workplace).'],
+      impact: ['Reduced cost by two FTEs a month.', 'Faster, always-on answers for employees.']
+    },
+    {
+      id: 'wage', cat: 'reward', tag: 'Reward', org: 'Metro Brands',
+      metric: '1,100+', metricLabel: 'stores',
+      title: 'New Wage Code & sell-more-earn-more incentives',
+      summary: 'Implemented the New Wage Code with an incentive plan for a large retail workforce.',
+      context: 'A national retail footprint needed compliance with the new wage code and a pay model that rewards selling.',
+      approach: ['Designed and implemented the New Wage Code structure.', 'Built an incentive plan around a simple promise: sell more to earn more.'],
+      impact: ['Compliant, motivating pay design across 1,100+ stores, warehouses and corporate office.']
+    },
+    {
+      id: 'pms', cat: 'reward', tag: 'Performance', org: 'Radhakrishna & Bisleri',
+      metric: 'Pay for', metricLabel: 'performance',
+      title: 'Performance management & sales incentives',
+      summary: 'Built KRA/KPI-led performance systems and incentive schemes in two consecutive roles.',
+      context: 'Leadership wanted rewards that tracked measurable contribution.',
+      approach: ['Cascaded the 4E-based AOP into quantifiable KRAs and KPIs.', 'Designed quarterly incentive schemes for TSIs and TSOs with the market development team.', 'Designed compensation and sales incentive structures for a new frozen foods retail business.', 'Drove field-force recognition such as CEO Awards and Bisleri Star Performers.'],
+      impact: ['A pay-for-performance culture established in two organisations.', 'Incentives aligned to go-to-market and growth strategy.']
+    },
+    {
+      id: 'ir', cat: 'ir', tag: 'Industrial relations', org: 'Bisleri & Radhakrishna',
+      metric: '3 + 1', metricLabel: 'settlements signed',
+      title: 'Union negotiations & Voluntary Retirement Scheme',
+      summary: 'Negotiated charters of demand and long-term settlements while keeping relations harmonious.',
+      context: 'Unionised sales and factory workforces in Mumbai, Delhi NCR and Panvel.',
+      approach: ['Negotiated three Charters of Demand at Bisleri: salesmen, workers and staff unions.', 'Signed three long-term agreements during the Bisleri stint.', 'At Radhakrishna Foodland, managed the Panvel factory union and signed a long-term settlement.', 'Negotiated and implemented a Voluntary Retirement Scheme through periodic dialogue.'],
+      impact: ['Harmonious industrial relations across all units.', 'Liaison with government officials, licences and compliance for HO, regions and factories.']
+    }
+  ];
+
+  var STEPS = [
+    { title: 'Diagnose the structure', body: ['Pidilite was growing fast, and its hierarchy had grown with it to 22 levels.', 'The first job was to make the cost of that complexity visible: slower decisions, overlapping roles and blurred accountability.'], levels: 22, compressed: false },
+    { title: 'Benchmark against the best', body: ['Every role was compared with industry benchmarking norms and best practice.', 'Manning norms and productivity studies gave an objective baseline rather than opinion.'], levels: 22, compressed: false, highlight: true },
+    { title: 'Evaluate every position', body: ['Using a Position Evaluation Method, each job was assessed on its content and contribution.', 'Simple, home-crafted formulas challenged the old structure with data that leaders could test for themselves.'], levels: 16, compressed: false },
+    { title: 'Redesign the work levels', body: ['The 22 grades were consolidated into 9 Pidilite Work Levels.', 'The Position Hierarchy approach then mapped every employee record to the new structure.'], levels: 9, compressed: true },
+    { title: 'Embed and sustain', body: ['A full change management programme took the new levels across the organisation, with communication, manager enablement and alignment to HR systems.', 'The result was a flatter, more effective organisation that was ready to scale.'], levels: 9, compressed: true }
+  ];
+
+  var ROLES = ['People Strategist', 'Change Architect', 'Chief People Officer', 'HR Transformation Leader', 'Engineer turned HR Leader'];
+
+  /* ---------------- theme ---------------- */
+  var toggle = $('#themeToggle');
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('st-theme', t); } catch (e) {}
+  }
+  toggle.addEventListener('click', function (e) {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    if (!reduceMotion) {
+      var r = toggle.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var size = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) * 2;
+      var w = document.createElement('span');
+      w.className = 'theme-wipe';
+      w.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (cx - size / 2) + 'px;top:' + (cy - size / 2) + 'px;background:' + (next === 'light' ? '#f6f3ec' : '#07111f');
+      document.body.appendChild(w);
+      setTimeout(function () { w.remove(); }, 750);
+    }
+    setTheme(next);
+  });
+
+  /* ---------------- nav ---------------- */
+  var nav = $('#nav'), burger = $('#burger'), links = $('#navLinks'), bar = $('#progressBar');
+  var lastY = 0;
+  function onScroll() {
+    var y = window.scrollY;
+    nav.classList.toggle('is-scrolled', y > 20);
+    nav.classList.toggle('is-hidden', y > 500 && y > lastY && !links.classList.contains('is-open'));
+    lastY = y;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  burger.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  $$('a', links).forEach(function (a) {
+    a.addEventListener('click', function () {
+      links.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // active link highlight
+  var navMap = {};
+  $$('a[href^="#"]', links).forEach(function (a) { navMap[a.getAttribute('href').slice(1)] = a; });
+  var secObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && navMap[en.target.id]) {
+        $$('a', links).forEach(function (a) { a.classList.remove('is-active'); });
+        navMap[en.target.id].classList.add('is-active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  $$('main section[id]').forEach(function (s) { secObs.observe(s); });
+
+  /* ---------------- reveal + counters ---------------- */
+  function countUp(el) {
+    var target = +el.getAttribute('data-count');
+    var pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+    if (reduceMotion) { el.textContent = pre + target.toLocaleString('en-IN') + suf; return; }
+    var start = null, dur = 1600 + Math.min(target, 2000) * 0.2;
+    function tick(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = pre + Math.round(target * eased).toLocaleString('en-IN') + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  var revObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      el.classList.add('is-in');
+      $$('[data-count]', el).forEach(countUp);
+      if (el.hasAttribute('data-count')) countUp(el);
+      revObs.unobserve(el);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  // stagger siblings
+  $$('.reveal').forEach(function (el) {
+    var sibs = $$(':scope > .reveal', el.parentElement);
+    var i = sibs.indexOf(el);
+    if (i > 0) el.style.setProperty('--d', Math.min(i * 0.08, 0.5) + 's');
+    revObs.observe(el);
+  });
+  // float cards are not .reveal; count when portrait shows
+  var heroObs = new IntersectionObserver(function (en) {
+    if (en[0].isIntersecting) { $$('.float-card [data-count]').forEach(countUp); heroObs.disconnect(); }
+  });
+  heroObs.observe($('#portrait'));
+
+  var fill = $('#hrmsFill');
+  new IntersectionObserver(function (en, o) {
+    if (en[0].isIntersecting) { fill.style.width = '100%'; o.disconnect(); }
+  }, { threshold: 0.3 }).observe($('.hrms__track'));
+
+  /* ---------------- typed roles ---------------- */
+  var typed = $('#typed');
+  if (!reduceMotion) {
+    var ri = 0, ci = ROLES[0].length, deleting = false;
+    (function loop() {
+      var word = ROLES[ri], delay;
+      if (!deleting && ci >= word.length) { deleting = true; delay = 2200; }
+      else if (deleting && ci <= 0) { deleting = false; ri = (ri + 1) % ROLES.length; delay = 300; }
+      else { ci += deleting ? -1 : 1; delay = deleting ? 40 : 85; }
+      typed.textContent = ROLES[ri].slice(0, ci);
+      setTimeout(loop, delay);
+    })();
+  }
+
+  /* ---------------- cursor ---------------- */
+  if (finePointer && !reduceMotion) {
+    var dot = $('.cursor-dot'), ring = $('.cursor-ring');
+    var mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      document.body.classList.add('has-cursor');
+    });
+    document.addEventListener('mouseleave', function () { document.body.classList.remove('has-cursor'); });
+    (function follow() {
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+      requestAnimationFrame(follow);
+    })();
+    document.addEventListener('mouseover', function (e) {
+      document.body.classList.toggle('cursor-hover', !!e.target.closest('a, button, .pcard, .tool-cloud span, .word'));
+    });
+  }
+
+  /* ---------------- magnetic + ripple ---------------- */
+  if (finePointer && !reduceMotion) {
+    document.addEventListener('mousemove', function (e) {
+      var m = e.target.closest('.magnetic');
+      $$('.magnetic.is-pulled').forEach(function (el) { if (el !== m) { el.style.transform = ''; el.classList.remove('is-pulled'); } });
+      if (!m) return;
+      var r = m.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width / 2) * 0.18, y = (e.clientY - r.top - r.height / 2) * 0.3;
+      m.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      m.classList.add('is-pulled');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.btn, .filter, .ccard, .pcard');
+    if (!b || reduceMotion) return;
+    var r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
+    var rip = document.createElement('span');
+    rip.className = 'ripple';
+    rip.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX - r.left - s / 2) + 'px;top:' + (e.clientY - r.top - s / 2) + 'px';
+    if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+    b.appendChild(rip);
+    setTimeout(function () { rip.remove(); }, 700);
+  });
+
+  /* ---------------- tilt ---------------- */
+  if (finePointer && !reduceMotion) {
+    $$('.tilt').forEach(function (el) {
+      var host = el.parentElement;
+      host.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        el.style.transform = 'rotateY(' + ((px - .5) * 10) + 'deg) rotateX(' + ((.5 - py) * 10) + 'deg)';
+        el.style.setProperty('--mx', px * 100 + '%');
+        el.style.setProperty('--my', py * 100 + '%');
+      });
+      host.addEventListener('mouseleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  /* ---------------- flip cards ---------------- */
+  $$('.flip').forEach(function (f) {
+    f.addEventListener('click', function () {
+      f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+
+  /* ---------------- journey tabs ---------------- */
+  var jtabs = $$('.jtab'), indicator = $('.jtab__indicator');
+  function moveIndicator(t) {
+    if (!indicator) return;
+    indicator.style.top = t.offsetTop + 'px';
+    indicator.style.height = t.offsetHeight + 'px';
+  }
+  function activateTab(t, focus) {
+    jtabs.forEach(function (o) {
+      var on = o === t;
+      o.classList.toggle('is-active', on);
+      o.setAttribute('aria-selected', on);
+      o.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(o.getAttribute('aria-controls'));
+      p.hidden = !on;
+      p.classList.toggle('is-active', on);
+    });
+    moveIndicator(t);
+    if (focus) t.focus();
+    if (t.scrollIntoView && window.innerWidth <= 960) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  jtabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { activateTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, n = null;
+      if (k === 'ArrowDown' || k === 'ArrowRight') n = jtabs[(i + 1) % jtabs.length];
+      if (k === 'ArrowUp' || k === 'ArrowLeft') n = jtabs[(i - 1 + jtabs.length) % jtabs.length];
+      if (n) { e.preventDefault(); activateTab(n, true); }
+    });
+  });
+  moveIndicator(jtabs[0]);
+  window.addEventListener('resize', function () { moveIndicator($('.jtab.is-active')); });
+
+  /* ---------------- projects ---------------- */
+  var grid = $('#projectGrid');
+  var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  grid.innerHTML = PROJECTS.map(function (p) {
+    return '<button type="button" class="pcard" data-cat="' + p.cat + '" data-id="' + p.id + '">' +
+      '<span class="pcard__top"><span class="pcard__tag">' + esc(p.tag) + '</span><span class="pcard__org">' + esc(p.org) + '</span></span>' +
+      '<span class="pcard__metric">' + esc(p.metric) + '</span><span class="pcard__metric-label">' + esc(p.metricLabel) + '</span>' +
+      '<h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p>' +
+      '<span class="pcard__more">Read the case ' + arrow + '</span></button>';
+  }).join('');
+
+  $$('.pcard', grid).forEach(function (c) {
+    c.classList.add('reveal');
+    revObs.observe(c);
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    c.addEventListener('click', function () { openModal(c.getAttribute('data-id'), c); });
+  });
+
+  $$('.filter').forEach(function (f) {
+    f.addEventListener('click', function () {
+      var cat = f.getAttribute('data-filter');
+      $$('.filter').forEach(function (o) { o.classList.toggle('is-active', o === f); o.setAttribute('aria-pressed', o === f); });
+      var n = 0;
+      $$('.pcard', grid).forEach(function (c) {
+        var show = cat === 'all' || c.getAttribute('data-cat') === cat;
+        c.classList.toggle('is-hidden', !show);
+        c.classList.remove('is-entering');
+        if (show) {
+          c.classList.add('is-in');
+          void c.offsetWidth;
+          c.style.setProperty('--d', (n++ * 0.06) + 's');
+          c.classList.add('is-entering');
+        }
+      });
+    });
+  });
+
+  /* ---------------- modal ---------------- */
+  var modal = $('#modal'), modalContent = $('#modalContent'), lastFocus = null;
+  function list(items) { return '<ul>' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>'; }
+  function openModal(id, from) {
+    var p = PROJECTS.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    lastFocus = from;
+    modalContent.innerHTML =
+      '<div class="modal__meta"><span>' + esc(p.tag) + '</span>' + esc(p.org) + '</div>' +
+      '<h3 id="modalTitle">' + esc(p.title) + '</h3>' +
+      '<div class="modal__block"><h4>Context</h4><p>' + esc(p.context) + '</p></div>' +
+      '<div class="modal__block"><h4>Approach</h4>' + list(p.approach) + '</div>' +
+      '<div class="modal__block"><h4>Impact</h4>' + list(p.impact) + '</div>';
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('.modal__panel', modal).scrollTop = 0;
+    $('.modal__close', modal).focus();
+  }
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Tab') {
+      var f = $$('button, a[href]', modal);
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------------- change stepper ---------------- */
+  var steps = $$('.step'), stepText = $('#stepText'), levels = $('#levels'), stepFill = $('.stepper__fill');
+  var prev = $('#stepPrev'), next = $('#stepNext'), cur = 0;
+  levels.innerHTML = new Array(22).fill(0).map(function (_, i) { return '<i style="width:' + (100 - i * 2.6) + '%"></i>'; }).join('') +
+    '<span class="levels__label"><span id="lvlNow">22 levels</span><span>Pidilite</span></span>';
+  var bars = $$('i', levels);
+  function renderStep(i) {
+    cur = i;
+    var s = STEPS[i];
+    steps.forEach(function (b, j) {
+      b.classList.toggle('is-active', j === i);
+      b.classList.toggle('is-done', j < i);
+      b.setAttribute('aria-selected', j === i);
+      b.tabIndex = j === i ? 0 : -1;
+    });
+    stepFill.style.width = (i / (STEPS.length - 1)) * 80 + '%';
+    stepText.innerHTML = '<div class="fadein"><h3>' + esc(s.title) + '</h3>' + s.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>';
+    levels.classList.toggle('is-compressed', s.compressed);
+    bars.forEach(function (b, j) {
+      var visible = j < s.levels;
+      b.style.height = visible ? (s.compressed ? '14px' : '7px') : '0px';
+      b.style.opacity = visible ? '' : '0';
+      b.style.marginTop = visible ? '' : '-4px';
+      b.style.width = s.compressed ? (100 - j * 8) + '%' : (100 - j * 2.6) + '%';
+      b.style.background = s.highlight && visible ? 'var(--accent)' : '';
+      b.style.transitionDelay = (j * 0.02) + 's';
+    });
+    $('#lvlNow').textContent = s.levels + ' levels';
+    prev.disabled = i === 0;
+    next.textContent = i === STEPS.length - 1 ? 'Start over' : 'Next stage';
+  }
+  steps.forEach(function (b, i) {
+    b.addEventListener('click', function () { renderStep(i); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); renderStep(Math.min(cur + 1, STEPS.length - 1)); steps[cur].focus(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); renderStep(Math.max(cur - 1, 0)); steps[cur].focus(); }
+    });
+  });
+  prev.addEventListener('click', function () { if (cur > 0) renderStep(cur - 1); });
+  next.addEventListener('click', function () { renderStep(cur === STEPS.length - 1 ? 0 : cur + 1); });
+  renderStep(0);
+
+  /* ---------------- accordion ---------------- */
+  $$('.acc').forEach(function (a, i) {
+    var head = $('.acc__head', a);
+    if (i === 0) a.classList.add('is-open');
+    head.addEventListener('click', function () {
+      var open = !a.classList.contains('is-open');
+      a.classList.toggle('is-open', open);
+      head.setAttribute('aria-expanded', open);
+    });
+  });
+
+  /* ---------------- copy email ---------------- */
+  var toast = $('#toast'), toastT;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toast.classList.remove('is-on'); }, 2400);
+  }
+  $('#copyEmail').addEventListener('click', function () {
+    var email = this.getAttribute('data-email');
+    var done = function () { showToast('Email copied: ' + email); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(email).then(done, function () { location.href = 'mailto:' + email; });
+    } else {
+      location.href = 'mailto:' + email;
+    }
+  });
+
+  $('#year').textContent = new Date().getFullYear();
+})();
