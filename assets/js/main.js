@@ -142,7 +142,7 @@
     { type: 'Article', theme: 'ob', title: 'Concept of Contextualizing', venue: '', year: '', summary: '', url: '', featured: true },
     { type: 'Article', theme: 'decision', title: 'Mastering the Art of Decision Making in OB', venue: '', year: '', summary: '', url: '' },
     { type: 'Article', theme: 'decision', title: 'The Decision Making Process in Organizational Behavior', venue: '', year: '', summary: '', url: '' },
-    { type: 'Article', theme: 'org', title: 'Organisation Structure', venue: '', year: '', summary: '', url: '' },
+    { type: 'Article', theme: 'org', title: 'Organisation Structure', venue: '', year: '', summary: '', url: 'https://orgstructure.swapniltulsankar.com/' },
     { type: 'Article', theme: 'ob', title: 'Stress and Conflict in Organizational Behavior', venue: '', year: '', summary: '', url: '' },
     { type: 'Article', theme: 'ob', title: 'The Role of Communication in Organizational Behavior', venue: '', year: '', summary: '', url: '' }
   ];
