@@ -27,7 +27,7 @@ assets/img/           Photos
 
 To edit case-study text, change the `PROJECTS` list near the top of `assets/js/main.js`.
 
-To add articles or research, add entries to the `ARTICLES` list in the same file. The comment above it shows the fields and an example. While the list is empty, the section shows a "coming soon" note.
+To add an article summary or link, fill in `summary`, `venue`, `year` and `url` on its entry in the `ARTICLES` list in the same file. The comment above it shows the fields and an example. While the list is empty, the section shows a "coming soon" note.
 
 ## Preview locally
 

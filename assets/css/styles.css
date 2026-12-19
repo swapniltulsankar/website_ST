@@ -432,6 +432,8 @@ html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *
 .rcard:hover::after { transform: scaleX(1); }
 .rcard--featured { grid-column: span 2; background: linear-gradient(140deg, var(--surface-2), color-mix(in srgb, var(--accent) 12%, var(--surface))); }
 .rcard.is-hidden { display: none; }
+.rcard__pending { font-style: italic; opacity: .75; }
+.rcard__soon { font-size: .8rem; color: var(--muted); padding: .25rem .7rem; border: 1px dashed var(--border); border-radius: 999px; }
 .rcard__meta { display: flex; justify-content: space-between; gap: 1rem; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1.2rem; }
 .rcard__type { color: var(--accent); font-weight: 600; }
 .rcard__year { color: var(--muted); }

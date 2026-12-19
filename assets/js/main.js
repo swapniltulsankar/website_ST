@@ -130,7 +130,7 @@
   /* Research & articles.
      Add one entry per article. Fields:
        type: 'Article' | 'Research paper' | 'Case study' | 'Talk'
-       theme: 'analytics' | 'org' | 'digital' | 'change' | 'talent'
+       theme: 'ob' | 'decision' | 'org'  (matches the filter buttons in index.html)
        title, venue (where it was published), year, summary, url (link to read it)
        featured: true makes it a wide card (use for one standout piece)
      Example:
@@ -138,7 +138,14 @@
        venue: 'LinkedIn', year: '2025', summary: 'Why HR should measure ...',
        url: 'https://www.linkedin.com/pulse/...', featured: true }
      While this list is empty, the section shows a "coming soon" note. */
-  var ARTICLES = [];
+  var ARTICLES = [
+    { type: 'Article', theme: 'ob', title: 'Concept of Contextualizing', venue: '', year: '', summary: '', url: '', featured: true },
+    { type: 'Article', theme: 'decision', title: 'Mastering the Art of Decision Making in OB', venue: '', year: '', summary: '', url: '' },
+    { type: 'Article', theme: 'decision', title: 'The Decision Making Process in Organizational Behavior', venue: '', year: '', summary: '', url: '' },
+    { type: 'Article', theme: 'org', title: 'Organisation Structure', venue: '', year: '', summary: '', url: '' },
+    { type: 'Article', theme: 'ob', title: 'Stress and Conflict in Organizational Behavior', venue: '', year: '', summary: '', url: '' },
+    { type: 'Article', theme: 'ob', title: 'The Role of Communication in Organizational Behavior', venue: '', year: '', summary: '', url: '' }
+  ];
 
   var ROLES = ['People Strategist', 'Change Architect', 'Chief People Officer', 'HR Transformation Leader', 'Engineer turned HR Leader'];
 
@@ -458,7 +465,7 @@
 
   /* ---------------- research ---------------- */
   var rGrid = $('#researchGrid'), rEmpty = $('#researchEmpty');
-  var themeNames = { analytics: 'HR analytics', org: 'Organisation design', digital: 'HR technology & AI', change: 'Change & IR', talent: 'Talent & learning' };
+  var themeNames = { ob: 'Organisational behaviour', decision: 'Decision making', org: 'Organisation design' };
   var linkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
   if (!ARTICLES.length) {
@@ -469,9 +476,9 @@
       var url = safeUrl(a.url);
       return '<article class="rcard' + (a.featured ? ' rcard--featured' : '') + '" data-theme="' + esc(a.theme || '') + '">' +
         '<div class="rcard__meta"><span class="rcard__type">' + esc(a.type || 'Article') + '</span><span class="rcard__year">' + esc(a.year || '') + '</span></div>' +
-        '<h3>' + esc(a.title) + '</h3>' + (a.summary ? '<p>' + esc(a.summary) + '</p>' : '') +
+        '<h3>' + esc(a.title) + '</h3>' + '<p' + (a.summary ? '' : ' class="rcard__pending"') + '>' + esc(a.summary || 'Summary coming soon.') + '</p>' +
         '<div class="rcard__venue"><span>' + esc(a.venue || themeNames[a.theme] || '') + '</span>' +
-        (url ? '<a class="rcard__link" href="' + esc(url) + '" target="_blank" rel="noopener">Read ' + linkIcon + '</a>' : '') + '</div></article>';
+        (url ? '<a class="rcard__link" href="' + esc(url) + '" target="_blank" rel="noopener">Read ' + linkIcon + '</a>' : '<span class="rcard__soon">Link coming soon</span>') + '</div></article>';
     }).join('');
     $$('.rcard', rGrid).forEach(function (c) { c.classList.add('reveal'); revObs.observe(c); });
     $$('.theme-chip').forEach(function (chip) {
