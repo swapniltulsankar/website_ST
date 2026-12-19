@@ -46,4 +46,4 @@ Settings → Pages → Source: "Deploy from a branch" → `main` and `/ (root)`.
 4. Click **Deploy**. After about a minute you get a link like `website-st.vercel.app`.
 5. Optional custom domain: Project → **Settings → Domains** → add your domain and follow the DNS records Vercel shows.
 
-Every push to `main` redeploys the site automatically. `vercel.json` turns on clean URLs and caches images and styles for a week.
+Every push to `main` redeploys the site automatically. `vercel.json` turns on clean URLs, makes browsers always check for new CSS/JS, and caches images and video for a day. After changing CSS or JS, bump the `?v=` number on their links in `index.html` so returning visitors get the new files straight away.
