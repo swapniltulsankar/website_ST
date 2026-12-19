@@ -4,7 +4,6 @@
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
@@ -128,6 +127,19 @@
     { title: 'Embed and sustain', body: ['A full change management programme took the new levels across the organisation, with communication, manager enablement and alignment to HR systems.', 'The result was a flatter, more effective organisation that was ready to scale.'], levels: 9, compressed: true }
   ];
 
+  /* Research & articles.
+     Add one entry per article. Fields:
+       type: 'Article' | 'Research paper' | 'Case study' | 'Talk'
+       theme: 'analytics' | 'org' | 'digital' | 'change' | 'talent'
+       title, venue (where it was published), year, summary, url (link to read it)
+       featured: true makes it a wide card (use for one standout piece)
+     Example:
+     { type: 'Article', theme: 'analytics', title: 'Manpower cost as an investment',
+       venue: 'LinkedIn', year: '2025', summary: 'Why HR should measure ...',
+       url: 'https://www.linkedin.com/pulse/...', featured: true }
+     While this list is empty, the section shows a "coming soon" note. */
+  var ARTICLES = [];
+
   var ROLES = ['People Strategist', 'Change Architect', 'Chief People Officer', 'HR Transformation Leader', 'Engineer turned HR Leader'];
 
   /* ---------------- theme ---------------- */
@@ -136,19 +148,34 @@
     root.setAttribute('data-theme', t);
     try { localStorage.setItem('st-theme', t); } catch (e) {}
   }
-  toggle.addEventListener('click', function (e) {
+  toggle.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    if (!reduceMotion) {
-      var r = toggle.getBoundingClientRect();
-      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      var size = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) * 2;
-      var w = document.createElement('span');
-      w.className = 'theme-wipe';
-      w.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (cx - size / 2) + 'px;top:' + (cy - size / 2) + 'px;background:' + (next === 'light' ? '#f6f3ec' : '#07111f');
-      document.body.appendChild(w);
-      setTimeout(function () { w.remove(); }, 750);
+    var r = toggle.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var radius = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
+
+    if (reduceMotion) { setTheme(next); return; }
+
+    // Modern browsers: circular reveal of the new theme, growing from the toggle
+    if (document.startViewTransition) {
+      var vt = document.startViewTransition(function () { setTheme(next); });
+      vt.ready.then(function () {
+        root.animate(
+          { clipPath: ['circle(0px at ' + cx + 'px ' + cy + 'px)', 'circle(' + radius + 'px at ' + cx + 'px ' + cy + 'px)'] },
+          { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      });
+      return;
     }
+
+    // Fallback: smooth colour cross-fade plus an expanding ring
+    root.classList.add('theme-fade');
+    var w = document.createElement('span');
+    w.className = 'theme-wipe';
+    w.style.cssText = 'width:' + radius * 2 + 'px;height:' + radius * 2 + 'px;left:' + (cx - radius) + 'px;top:' + (cy - radius) + 'px;background:' + (next === 'light' ? '#f6f3ec' : '#07111f');
+    document.body.appendChild(w);
     setTheme(next);
+    setTimeout(function () { w.parentNode && w.parentNode.removeChild(w); root.classList.remove('theme-fade'); }, 800);
   });
 
   /* ---------------- nav ---------------- */
@@ -249,38 +276,7 @@
     })();
   }
 
-  /* ---------------- cursor ---------------- */
-  if (finePointer && !reduceMotion) {
-    var dot = $('.cursor-dot'), ring = $('.cursor-ring');
-    var mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', function (e) {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
-      document.body.classList.add('has-cursor');
-    });
-    document.addEventListener('mouseleave', function () { document.body.classList.remove('has-cursor'); });
-    (function follow() {
-      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
-      requestAnimationFrame(follow);
-    })();
-    document.addEventListener('mouseover', function (e) {
-      document.body.classList.toggle('cursor-hover', !!e.target.closest('a, button, .pcard, .tool-cloud span, .word'));
-    });
-  }
-
-  /* ---------------- magnetic + ripple ---------------- */
-  if (finePointer && !reduceMotion) {
-    document.addEventListener('mousemove', function (e) {
-      var m = e.target.closest('.magnetic');
-      $$('.magnetic.is-pulled').forEach(function (el) { if (el !== m) { el.style.transform = ''; el.classList.remove('is-pulled'); } });
-      if (!m) return;
-      var r = m.getBoundingClientRect();
-      var x = (e.clientX - r.left - r.width / 2) * 0.18, y = (e.clientY - r.top - r.height / 2) * 0.3;
-      m.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      m.classList.add('is-pulled');
-    });
-  }
+  /* ---------------- ripple ---------------- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.btn, .filter, .ccard, .pcard');
     if (!b || reduceMotion) return;
@@ -292,21 +288,6 @@
     b.appendChild(rip);
     setTimeout(function () { rip.remove(); }, 700);
   });
-
-  /* ---------------- tilt ---------------- */
-  if (finePointer && !reduceMotion) {
-    $$('.tilt').forEach(function (el) {
-      var host = el.parentElement;
-      host.addEventListener('mousemove', function (e) {
-        var r = el.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        el.style.transform = 'rotateY(' + ((px - .5) * 10) + 'deg) rotateX(' + ((.5 - py) * 10) + 'deg)';
-        el.style.setProperty('--mx', px * 100 + '%');
-        el.style.setProperty('--my', py * 100 + '%');
-      });
-      host.addEventListener('mouseleave', function () { el.style.transform = ''; });
-    });
-  }
 
   /* ---------------- flip cards ---------------- */
   $$('.flip').forEach(function (f) {
@@ -363,11 +344,6 @@
   $$('.pcard', grid).forEach(function (c) {
     c.classList.add('reveal');
     revObs.observe(c);
-    c.addEventListener('mousemove', function (e) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
     c.addEventListener('click', function () { openModal(c.getAttribute('data-id'), c); });
   });
 
@@ -478,6 +454,91 @@
       a.classList.toggle('is-open', open);
       head.setAttribute('aria-expanded', open);
     });
+  });
+
+  /* ---------------- research ---------------- */
+  var rGrid = $('#researchGrid'), rEmpty = $('#researchEmpty');
+  var themeNames = { analytics: 'HR analytics', org: 'Organisation design', digital: 'HR technology & AI', change: 'Change & IR', talent: 'Talent & learning' };
+  var linkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+  if (!ARTICLES.length) {
+    rEmpty.hidden = false;
+    $('.themes').hidden = true;
+  } else {
+    rGrid.innerHTML = ARTICLES.map(function (a) {
+      var url = safeUrl(a.url);
+      return '<article class="rcard' + (a.featured ? ' rcard--featured' : '') + '" data-theme="' + esc(a.theme || '') + '">' +
+        '<div class="rcard__meta"><span class="rcard__type">' + esc(a.type || 'Article') + '</span><span class="rcard__year">' + esc(a.year || '') + '</span></div>' +
+        '<h3>' + esc(a.title) + '</h3>' + (a.summary ? '<p>' + esc(a.summary) + '</p>' : '') +
+        '<div class="rcard__venue"><span>' + esc(a.venue || themeNames[a.theme] || '') + '</span>' +
+        (url ? '<a class="rcard__link" href="' + esc(url) + '" target="_blank" rel="noopener">Read ' + linkIcon + '</a>' : '') + '</div></article>';
+    }).join('');
+    $$('.rcard', rGrid).forEach(function (c) { c.classList.add('reveal'); revObs.observe(c); });
+    $$('.theme-chip').forEach(function (chip) {
+      var t = chip.getAttribute('data-theme-filter');
+      if (t !== 'all' && !ARTICLES.some(function (a) { return a.theme === t; })) chip.hidden = true;
+      chip.addEventListener('click', function () {
+        $$('.theme-chip').forEach(function (o) { o.classList.toggle('is-active', o === chip); o.setAttribute('aria-pressed', o === chip); });
+        var n = 0;
+        $$('.rcard', rGrid).forEach(function (c) {
+          var show = t === 'all' || c.getAttribute('data-theme') === t;
+          c.classList.toggle('is-hidden', !show);
+          c.classList.remove('is-entering');
+          if (show) { c.classList.add('is-in'); void c.offsetWidth; c.style.setProperty('--d', (n++ * 0.06) + 's'); c.classList.add('is-entering'); }
+        });
+      });
+    });
+  }
+
+  /* ---------------- connect ---------------- */
+  var engageCards = $$('.engage__card'), topicLabel = $('#topicLabel'), topicBox = $('.cform__topic');
+  function pickTopic(card, focus) {
+    engageCards.forEach(function (c) {
+      var on = c === card;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-checked', on);
+      c.tabIndex = on ? 0 : -1;
+    });
+    topicLabel.textContent = card.getAttribute('data-topic');
+    topicBox.classList.remove('bump'); void topicBox.offsetWidth; topicBox.classList.add('bump');
+    if (focus) card.focus();
+  }
+  engageCards.forEach(function (c, i) {
+    c.tabIndex = i === 0 ? 0 : -1;
+    c.addEventListener('click', function () { pickTopic(c); });
+    c.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = engageCards[(i + 1) % engageCards.length];
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = engageCards[(i - 1 + engageCards.length) % engageCards.length];
+      if (n) { e.preventDefault(); pickTopic(n, true); }
+    });
+  });
+
+  var form = $('#connectForm'), formError = $('#formError');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fields = { name: $('#fName'), email: $('#fEmail'), message: $('#fMsg') };
+    var bad = [];
+    Object.keys(fields).forEach(function (k) {
+      var el = fields[k], v = el.value.trim();
+      var ok = v && (k !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      el.parentElement.classList.toggle('is-invalid', !ok);
+      if (!ok) bad.push(el);
+    });
+    if (bad.length) { formError.textContent = 'Please add your name, a valid email and a short message.'; bad[0].focus(); return; }
+    formError.textContent = '';
+    var topic = topicLabel.textContent;
+    var mode = (form.querySelector('input[name="mode"]:checked') || {}).value || '';
+    var org = $('#fOrg').value.trim();
+    var body = 'Hello Swapnil,\n\n' + fields.message.value.trim() + '\n\n' +
+      'Topic: ' + topic + '\nPreferred format: ' + mode + '\n' +
+      'Name: ' + fields.name.value.trim() + '\n' + (org ? 'Organisation / role: ' + org + '\n' : '') + 'Email: ' + fields.email.value.trim();
+    var to = $('#copyEmail').getAttribute('data-email');
+    location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(topic + ' – request from ' + fields.name.value.trim()) + '&body=' + encodeURIComponent(body);
+    showToast('Opening your email app…');
+  });
+  $$('input, textarea', form).forEach(function (el) {
+    el.addEventListener('input', function () { el.parentElement.classList.remove('is-invalid'); });
   });
 
   /* ---------------- copy email ---------------- */

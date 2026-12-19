@@ -28,8 +28,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
@@ -43,9 +41,9 @@
         <a href="#journey">Journey</a>
         <a href="#projects">Transformations</a>
         <a href="#change">Change Playbook</a>
-        <a href="#frameworks">Research</a>
+        <a href="#research">Research</a>
         <a href="#recognition">Recognition</a>
-        <a href="#contact" class="nav__cta">Let's talk</a>
+        <a href="#connect" class="nav__cta">Connect</a>
       </nav>
       <div class="nav__actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and day view">
@@ -84,9 +82,9 @@
             Twenty years of turning boardroom strategy into on-ground results. I partner with promoters, chairmen and CEOs to redesign organisations, digitise HR and lead change that people actually adopt, across FMCG, retail, manufacturing, logistics and infrastructure.
           </p>
           <div class="hero__ctas reveal">
-            <a href="#projects" class="btn btn--primary magnetic"><span>Explore transformations</span>
+            <a href="#projects" class="btn btn--primary"><span>Explore transformations</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a href="#contact" class="btn btn--ghost magnetic"><span>Start a conversation</span></a>
+            <a href="#connect" class="btn btn--ghost"><span>Start a conversation</span></a>
           </div>
           <ul class="hero__logos reveal" aria-label="Organisations">
             <li>Metro Brands</li><li>Radhakrishna Foodland</li><li>Bisleri</li><li>Pidilite</li><li>Reliance Infrastructure</li>
@@ -94,12 +92,11 @@
         </div>
 
         <div class="hero__portrait reveal" id="portrait">
-          <div class="portrait__frame tilt">
+          <div class="portrait__frame">
             <picture>
               <source srcset="assets/img/swapnil-portrait.webp" type="image/webp" />
               <img src="assets/img/swapnil-portrait.jpg" alt="Portrait of Swapnil Tulsankar in a navy suit" width="1024" height="1536" fetchpriority="high" />
             </picture>
-            <div class="portrait__shine" aria-hidden="true"></div>
           </div>
           <div class="float-card float-card--a">
             <strong data-count="20" data-suffix="+">0</strong><span>years leading HR</span>
@@ -131,7 +128,7 @@
     <section class="section about" id="about">
       <div class="container about__grid">
         <div class="about__media reveal">
-          <div class="about__photo tilt">
+          <div class="about__photo">
             <picture>
               <source srcset="assets/img/swapnil-about.webp" type="image/webp" />
               <img src="assets/img/swapnil-about.jpg" alt="Swapnil Tulsankar smiling, in a white shirt" width="900" height="1128" loading="lazy" />
@@ -333,10 +330,39 @@
       </div>
     </section>
 
-    <!-- ============ FRAMEWORKS / RESEARCH ============ -->
+    <!-- ============ RESEARCH & ARTICLES ============ -->
+    <section class="section research" id="research">
+      <div class="container">
+        <p class="kicker reveal">Research &amp; articles</p>
+        <h2 class="section__title reveal">Writing and research on the future of work.</h2>
+        <p class="section__lede reveal">My articles and studies on HR analytics, organisation design, HR technology and change. Choose a theme to filter.</p>
+
+        <div class="themes reveal" role="group" aria-label="Research themes">
+          <button class="theme-chip is-active" type="button" data-theme-filter="all" aria-pressed="true">All themes</button>
+          <button class="theme-chip" type="button" data-theme-filter="analytics" aria-pressed="false">HR analytics</button>
+          <button class="theme-chip" type="button" data-theme-filter="org" aria-pressed="false">Organisation design</button>
+          <button class="theme-chip" type="button" data-theme-filter="digital" aria-pressed="false">HR technology &amp; AI</button>
+          <button class="theme-chip" type="button" data-theme-filter="change" aria-pressed="false">Change &amp; IR</button>
+          <button class="theme-chip" type="button" data-theme-filter="talent" aria-pressed="false">Talent &amp; learning</button>
+        </div>
+
+        <div class="research-grid" id="researchGrid"><!-- rendered by main.js from ARTICLES --></div>
+
+        <div class="research-empty reveal" id="researchEmpty" hidden>
+          <div class="research-empty__art" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <h3>New articles are on their way</h3>
+            <p>I am bringing my published articles and research together here. In the meantime, I am happy to share my work on any of these themes directly.</p>
+            <a href="#connect" class="btn btn--ghost btn--sm">Request a paper or discussion</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FRAMEWORKS ============ -->
     <section class="section frameworks" id="frameworks">
       <div class="container">
-        <p class="kicker reveal">Research &amp; frameworks</p>
+        <p class="kicker reveal">Frameworks</p>
         <h2 class="section__title reveal">The models behind the work.</h2>
         <p class="section__lede reveal">Analytical studies and frameworks I have built or applied to make people decisions measurable.</p>
         <div class="accordion reveal" id="accordion">
@@ -448,20 +474,75 @@
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact">
-      <div class="container contact__inner">
-        <div>
-          <p class="kicker reveal">Contact</p>
-          <h2 class="section__title reveal">Building something that needs a people strategy?</h2>
-          <p class="reveal">I enjoy working with organisations that need a solutioning mindset: restructuring, scaling a new business, digitising HR or leading through change. Let's talk.</p>
+    <!-- ============ CONNECT ============ -->
+    <section class="section connect" id="connect">
+      <div class="connect__bg" aria-hidden="true"><span class="orb orb--1"></span><span class="orb orb--2"></span></div>
+      <div class="container">
+        <p class="kicker reveal">Connect</p>
+        <h2 class="section__title reveal">Let's sit down for discussion, deliberation or counsel.</h2>
+        <p class="section__lede reveal">Whether you are a promoter weighing a restructure, a CEO scaling a new business, an HR team mid-transformation or an institution looking for a speaker, choose what you have in mind and send me a note.</p>
+
+        <div class="connect__grid">
+          <div class="engage" role="radiogroup" aria-label="What would you like to discuss?">
+            <button type="button" class="engage__card is-active reveal" role="radio" aria-checked="true" data-topic="Strategic counsel">
+              <span class="engage__icon" aria-hidden="true">♟</span>
+              <span class="engage__body"><b>Strategic counsel</b><small>One-to-one sessions for promoters, CEOs and boards on people strategy, structure and manpower cost.</small></span>
+            </button>
+            <button type="button" class="engage__card reveal" role="radio" aria-checked="false" data-topic="HR transformation advisory">
+              <span class="engage__icon" aria-hidden="true">⟳</span>
+              <span class="engage__body"><b>Transformation advisory</b><small>Sounding board for restructuring, HRMS selection, wage code and change programmes.</small></span>
+            </button>
+            <button type="button" class="engage__card reveal" role="radio" aria-checked="false" data-topic="Deliberation and panel discussion">
+              <span class="engage__icon" aria-hidden="true">⚖</span>
+              <span class="engage__body"><b>Deliberation &amp; panels</b><small>Round tables, industry forums and panel discussions on the future of HR.</small></span>
+            </button>
+            <button type="button" class="engage__card reveal" role="radio" aria-checked="false" data-topic="Speaking or guest lecture">
+              <span class="engage__icon" aria-hidden="true">✦</span>
+              <span class="engage__body"><b>Speaking &amp; lectures</b><small>Sessions at B-schools, engineering colleges and leadership conferences.</small></span>
+            </button>
+            <button type="button" class="engage__card reveal" role="radio" aria-checked="false" data-topic="Mentoring">
+              <span class="engage__icon" aria-hidden="true">❖</span>
+              <span class="engage__body"><b>Mentoring</b><small>Guidance for HR professionals growing into business partner and leadership roles.</small></span>
+            </button>
+          </div>
+
+          <form class="cform reveal" id="connectForm" novalidate>
+            <div class="cform__topic">Topic: <b id="topicLabel">Strategic counsel</b></div>
+            <div class="field">
+              <input id="fName" name="name" type="text" placeholder=" " autocomplete="name" required />
+              <label for="fName">Your name</label>
+            </div>
+            <div class="field">
+              <input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email" required />
+              <label for="fEmail">Email</label>
+            </div>
+            <div class="field">
+              <input id="fOrg" name="org" type="text" placeholder=" " autocomplete="organization" />
+              <label for="fOrg">Organisation and role (optional)</label>
+            </div>
+            <fieldset class="modes">
+              <legend>Preferred format</legend>
+              <label><input type="radio" name="mode" value="Video call" checked /><span>Video call</span></label>
+              <label><input type="radio" name="mode" value="Phone call" /><span>Phone call</span></label>
+              <label><input type="radio" name="mode" value="In person (Mumbai)" /><span>In person</span></label>
+            </fieldset>
+            <div class="field">
+              <textarea id="fMsg" name="message" rows="4" placeholder=" " required></textarea>
+              <label for="fMsg">What would you like to discuss?</label>
+            </div>
+            <p class="cform__error" id="formError" role="alert"></p>
+            <button type="submit" class="btn btn--primary cform__submit"><span>Send request</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="cform__note">This opens your email app with the message ready to send.</p>
+          </form>
         </div>
-        <div class="contact__cards">
-          <a class="ccard reveal magnetic" href="https://www.linkedin.com/in/swapnil-tulsankar/" target="_blank" rel="noopener">
+
+        <div class="contact__cards contact__cards--row">
+          <a class="ccard reveal" href="https://www.linkedin.com/in/swapnil-tulsankar/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
             <span><b>LinkedIn</b><small>/in/swapnil-tulsankar</small></span>
           </a>
-          <button class="ccard reveal magnetic" type="button" id="copyEmail" data-email="swapnil.t5@gmail.com">
+          <button class="ccard reveal" type="button" id="copyEmail" data-email="swapnil.t5@gmail.com">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
             <span><b>Email</b><small id="emailLabel">swapnil.t5@gmail.com · click to copy</small></span>
           </button>
