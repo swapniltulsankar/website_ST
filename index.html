@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,20 +9,20 @@
   <meta property="og:description" content="20 years of people strategy, organisation design and large-scale HR transformation." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/img/og-thumb.jpg" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1a33'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%23d4a94f'%3EST%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%23fbfaf7'%3EST%3C/text%3E%3C/svg%3E" />
   <script>
     // Apply saved or system theme before paint to avoid a flash
     (function () {
       try {
         var t = localStorage.getItem('st-theme');
-        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (!t) t = 'light';
         document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
@@ -61,55 +61,65 @@
   </header>
 
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <div class="hero__bg" aria-hidden="true">
-        <span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span>
-        <div class="grid-lines"></div>
-      </div>
-      <div class="container hero__inner">
-        <div class="hero__copy">
-          <p class="eyebrow reveal"><span class="pulse"></span> Head – Human Resources · Metro Brands Ltd.</p>
-          <h1 class="hero__title reveal">
-            <span class="line">Swapnil</span>
-            <span class="line line--accent">Tulsankar</span>
-          </h1>
-          <p class="hero__role reveal">
-            <span class="role-static">I am a</span>
-            <span class="typed" id="typed" aria-live="polite">People Strategist</span><span class="caret" aria-hidden="true"></span>
-          </p>
-          <p class="hero__lede reveal">
-            Twenty years of turning boardroom strategy into on-ground results. I partner with promoters, chairmen and CEOs to redesign organisations, digitise HR and lead change that people actually adopt, across FMCG, retail, manufacturing, logistics and infrastructure.
-          </p>
-          <div class="hero__ctas reveal">
-            <a href="#projects" class="btn btn--primary"><span>Explore transformations</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a href="#connect" class="btn btn--ghost"><span>Start a conversation</span></a>
-          </div>
-          <ul class="hero__logos reveal" aria-label="Organisations">
-            <li>Metro Brands</li><li>Radhakrishna Foodland</li><li>Bisleri</li><li>Pidilite</li><li>Reliance Infrastructure</li>
-          </ul>
+    <!-- ============ COVER (HERO) ============ -->
+    <section class="cover" id="top">
+      <div class="container">
+        <div class="mast reveal">
+          <span class="mast__title">The People Architect</span>
+          <span class="mast__meta"><span>Edition 20</span><span>Organisation design</span><span>HR transformation</span><span>Change</span></span>
         </div>
+        <div class="cover__grid">
+          <div class="cover__copy">
+            <p class="cover__kick reveal">Cover story · Head – Human Resources, Metro Brands Ltd.</p>
+            <h1 class="cover__title reveal">
+              <span class="cover__name">Swapnil Tulsankar</span>
+              on turning <em>boardroom strategy</em> into ground reality.
+            </h1>
+            <p class="cover__role reveal">
+              <span class="role-static">The</span>
+              <span class="typed" id="typed" aria-live="polite">People Strategist</span><span class="caret" aria-hidden="true"></span>
+            </p>
+            <p class="cover__lede reveal">Twenty years partnering promoters, chairmen and CEOs to redesign organisations, digitise HR and lead change that people actually adopt, across FMCG, retail, manufacturing, logistics and infrastructure.</p>
 
-        <div class="hero__portrait reveal" id="portrait">
-          <div class="portrait__frame">
+            <ol class="coverlines reveal" aria-label="Inside this edition">
+              <li>
+                <button type="button" aria-expanded="true"><span class="cl__n">22→9</span><span class="cl__t">How Pidilite flattened its grade structure</span><span class="cl__pl" aria-hidden="true"></span></button>
+                <div class="cl__body"><p>Position evaluation, benchmarking and a full change programme compressed 22 grades into 9 work levels. <a href="#change">Read the playbook →</a></p></div>
+              </li>
+              <li>
+                <button type="button" aria-expanded="false"><span class="cl__n">200+</span><span class="cl__t">The interns who kept Bisleri selling through COVID</span><span class="cl__pl" aria-hidden="true"></span></button>
+                <div class="cl__body"><p>"Bisleri ki Internashala" placed interns by PIN-code mapping to support peak-season sales, a first in FMCG. <a href="#projects">See the case →</a></p></div>
+              </li>
+              <li>
+                <button type="button" aria-expanded="false"><span class="cl__n">4</span><span class="cl__t">Four HRMS platforms in four companies</span><span class="cl__pl" aria-hidden="true"></span></button>
+                <div class="cl__body"><p>SAP HR, SuccessFactors, Darwinbox and Eazework, each chosen to fit the business it served. <a href="#hrms">The digital journey →</a></p></div>
+              </li>
+              <li>
+                <button type="button" aria-expanded="false"><span class="cl__n">1,100+</span><span class="cl__t">Leading people strategy for a national retail chain</span><span class="cl__pl" aria-hidden="true"></span></button>
+                <div class="cl__body"><p>At Metro Brands: a new wage code and a sell-more-earn-more incentive plan across stores, warehouses and corporate office. <a href="#journey">The career story →</a></p></div>
+              </li>
+            </ol>
+
+            <div class="hero__ctas reveal">
+              <a href="#projects" class="btn btn--primary"><span>Explore transformations</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a href="#connect" class="btn btn--ghost"><span>Start a conversation</span></a>
+            </div>
+          </div>
+
+          <figure class="cover__photo" id="portrait">
             <picture>
-              <source srcset="assets/img/swapnil-portrait.webp" type="image/webp" />
-              <img src="assets/img/swapnil-portrait.jpg" alt="Portrait of Swapnil Tulsankar in a navy suit" width="1024" height="1536" fetchpriority="high" />
+              <source srcset="assets/img/swapnil-standing.webp" type="image/webp" />
+              <img src="assets/img/swapnil-standing.jpg" alt="Full-length portrait of Swapnil Tulsankar in a dark suit and tie" width="648" height="1120" fetchpriority="high" />
             </picture>
-          </div>
-          <div class="float-card float-card--a">
-            <strong data-count="20" data-suffix="+">0</strong><span>years leading HR</span>
-          </div>
-          <div class="float-card float-card--b">
-            <strong data-count="1100" data-suffix="+">0</strong><span>retail stores in scope</span>
-          </div>
-          <div class="float-card float-card--c">
-            <span class="badge-dot"></span><span>Engineer turned HR leader</span>
-          </div>
+            <div class="stamp"><strong data-count="20" data-suffix="+">0</strong><span>years partnering promoters and CEOs</span></div>
+            <figcaption class="cover__credit">Engineer by training · HR leader by choice</figcaption>
+          </figure>
         </div>
+        <ul class="hero__logos reveal" aria-label="Organisations">
+          <li>Metro Brands</li><li>Radhakrishna Foodland</li><li>Bisleri</li><li>Pidilite</li><li>Reliance Infrastructure</li>
+        </ul>
       </div>
-      <a href="#impact" class="scroll-cue" aria-label="Scroll to impact numbers"><span></span></a>
     </section>
 
     <!-- ============ IMPACT ============ -->
@@ -130,8 +140,8 @@
         <div class="about__media reveal">
           <div class="about__photo">
             <picture>
-              <source srcset="assets/img/swapnil-about.webp" type="image/webp" />
-              <img src="assets/img/swapnil-about.jpg" alt="Swapnil Tulsankar smiling, in a white shirt" width="900" height="1128" loading="lazy" />
+              <source srcset="assets/img/swapnil-portrait.webp" type="image/webp" />
+              <img src="assets/img/swapnil-portrait.jpg" alt="Portrait of Swapnil Tulsankar in a navy suit" width="1024" height="1536" loading="lazy" />
             </picture>
           </div>
           <blockquote class="about__quote">
@@ -188,10 +198,10 @@
       <div class="container people__grid">
         <figure class="people__standing reveal">
           <picture>
-            <source srcset="assets/img/swapnil-standing.webp" type="image/webp" />
-            <img src="assets/img/swapnil-standing.jpg" alt="Full-length portrait of Swapnil Tulsankar in a dark suit and tie" width="648" height="1120" loading="lazy" />
+            <source srcset="assets/img/swapnil-about.webp" type="image/webp" />
+            <img src="assets/img/swapnil-about.jpg" alt="Swapnil Tulsankar smiling, in a white shirt" width="900" height="1128" loading="lazy" />
           </picture>
-          <figcaption><span>Boardroom</span><b>Ready for the hard conversations</b></figcaption>
+          <figcaption><span>Off the record</span><b>Happiest when the team wins</b></figcaption>
         </figure>
 
         <div class="people__copy">

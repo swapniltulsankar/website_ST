@@ -179,7 +179,7 @@
     root.classList.add('theme-fade');
     var w = document.createElement('span');
     w.className = 'theme-wipe';
-    w.style.cssText = 'width:' + radius * 2 + 'px;height:' + radius * 2 + 'px;left:' + (cx - radius) + 'px;top:' + (cy - radius) + 'px;background:' + (next === 'light' ? '#f6f3ec' : '#07111f');
+    w.style.cssText = 'width:' + radius * 2 + 'px;height:' + radius * 2 + 'px;left:' + (cx - radius) + 'px;top:' + (cy - radius) + 'px;background:' + (next === 'light' ? '#fbfaf7' : '#141213');
     document.body.appendChild(w);
     setTheme(next);
     setTimeout(function () { w.parentNode && w.parentNode.removeChild(w); root.classList.remove('theme-fade'); }, 800);
@@ -260,7 +260,7 @@
   });
   // float cards are not .reveal; count when portrait shows
   var heroObs = new IntersectionObserver(function (en) {
-    if (en[0].isIntersecting) { $$('.float-card [data-count]').forEach(countUp); heroObs.disconnect(); }
+    if (en[0].isIntersecting) { $$('.stamp [data-count]').forEach(countUp); heroObs.disconnect(); }
   });
   heroObs.observe($('#portrait'));
 
@@ -294,6 +294,21 @@
     if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
     b.appendChild(rip);
     setTimeout(function () { rip.remove(); }, 700);
+  });
+
+  /* ---------------- cover lines ---------------- */
+  var clItems = $$('.coverlines li');
+  function setCl(li, open) {
+    li.classList.toggle('is-open', open);
+    $('button', li).setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  clItems.forEach(function (li, i) {
+    setCl(li, i === 0);
+    $('button', li).addEventListener('click', function () {
+      var open = !li.classList.contains('is-open');
+      clItems.forEach(function (o) { setCl(o, false); });
+      setCl(li, open);
+    });
   });
 
   /* ---------------- flip cards ---------------- */

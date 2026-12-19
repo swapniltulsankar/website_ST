@@ -7,7 +7,8 @@ It is a static site: plain HTML, CSS and JavaScript, with no build step and no d
 ## Features
 
 - Full-height hero with portrait, animated role typing and floating stat cards
-- Dark and day view toggle with an animated circular transition (remembers your choice, follows the system setting by default)
+- "The Cover Story" editorial theme (magazine masthead, cover lines, paper and ink with a deep red accent)
+- Day and night view toggle with an animated circular transition (remembers your choice, follows the system setting by default)
 - Scroll reveal animations, count-up numbers, scroll progress bar
 - Animated entrances, hover lifts and click ripples (no cursor-following effects)
 - Interactive career timeline (tabs), filterable transformation case studies with pop-up details
