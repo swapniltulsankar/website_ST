@@ -228,6 +228,35 @@ b, strong { font-weight: 600; }
 .flip__sub { font-size: .85rem; color: var(--muted); margin-top: .3rem; line-height: 1.4; }
 .flip__back { transform: rotateY(180deg); background: linear-gradient(150deg, var(--bg-2), color-mix(in srgb, var(--accent) 18%, var(--bg-2))); font-size: .88rem; line-height: 1.55; color: var(--text); justify-content: center; }
 
+
+/* ---------- beyond the boardroom ---------- */
+.people__grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+.people__standing { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; background: #3a3d44; box-shadow: var(--shadow); aspect-ratio: 648 / 1120; max-height: 760px; }
+.people__standing img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.people__standing:hover img { transform: scale(1.04); }
+.people__standing figcaption { position: absolute; left: 1rem; right: 1rem; top: 1rem; padding: .9rem 1.1rem; border-radius: 14px; background: rgba(7, 17, 31, .7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; border: 1px solid rgba(255, 255, 255, .12); }
+.people__standing figcaption span { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.people__standing figcaption b { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; }
+.people__copy > p { color: var(--muted); max-width: 38rem; }
+.vcard { position: relative; margin-top: 2rem; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; background: #000; box-shadow: var(--shadow), 0 0 0 1px var(--border); }
+.vcard video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.02); transition: transform 1.2s var(--ease); }
+.vcard:hover video { transform: scale(1.05); }
+.vcard__shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .65)); pointer-events: none; }
+.vcard__controls { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: .6rem; color: #fff; flex-wrap: wrap; }
+.vbtn { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; transition: background .3s, transform .4s var(--ease-spring); }
+.vbtn:hover { background: var(--gold); color: #1a1203; transform: scale(1.08); }
+.vbtn svg { width: 20px; height: 20px; fill: currentColor; }
+.vbtn .i-play, .vbtn .i-sound { display: none; }
+.vcard.is-paused .i-pause { display: none; } .vcard.is-paused .i-play { display: block; }
+.vcard.has-sound .i-muted { display: none; } .vcard.has-sound .i-sound { display: block; }
+.vcard__label { margin-left: .4rem; font-size: .92rem; font-weight: 500; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+.vcard__bar { flex-basis: 100%; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .25); overflow: hidden; margin-top: .4rem; }
+.vcard__bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+@media (max-width: 960px) {
+  .people__grid { grid-template-columns: 1fr; }
+  .people__standing { max-width: 360px; max-height: none; }
+}
+
 /* ---------- journey ---------- */
 .journey { background: var(--bg-2); }
 .journey__wrap { display: grid; grid-template-columns: 260px 1fr; gap: 2.5rem; margin-top: 1.5rem; }

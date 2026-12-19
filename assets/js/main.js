@@ -303,6 +303,33 @@
     });
   });
 
+  /* ---------------- team video ---------------- */
+  var vcard = $('#vcard'), video = $('#teamVideo'), vPlay = $('#vPlay'), vSound = $('#vSound'), vProg = $('#vProgress');
+  var userPaused = reduceMotion;
+  function syncPlay() {
+    vcard.classList.toggle('is-paused', video.paused);
+    vPlay.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+  }
+  video.addEventListener('play', syncPlay);
+  video.addEventListener('pause', syncPlay);
+  video.addEventListener('timeupdate', function () { if (video.duration) vProg.style.width = (video.currentTime / video.duration * 100) + '%'; });
+  vPlay.addEventListener('click', function () {
+    if (video.paused) { userPaused = false; video.play().catch(function () {}); } else { userPaused = true; video.pause(); }
+  });
+  vSound.addEventListener('click', function () {
+    video.muted = !video.muted;
+    vcard.classList.toggle('has-sound', !video.muted);
+    vSound.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Turn sound off');
+    if (!video.muted && video.paused) { userPaused = false; video.play().catch(function () {}); }
+  });
+  // play muted while on screen, pause when scrolled away
+  var vidObs = new IntersectionObserver(function (en) {
+    if (en[0].isIntersecting) { if (!userPaused) video.play().catch(function () {}); }
+    else if (!video.paused) video.pause();
+  }, { threshold: 0.35 });
+  vidObs.observe(vcard);
+  syncPlay();
+
   /* ---------------- journey tabs ---------------- */
   var jtabs = $$('.jtab'), indicator = $('.jtab__indicator');
   function moveIndicator(t) {
