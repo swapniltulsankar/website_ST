@@ -728,3 +728,10 @@ body { font-size: 1.04rem; }
 }
 .people__standing figcaption { top: auto; bottom: 1rem; }
 .people__standing figcaption span { color: #f3c1c9; }
+
+/* Dec 24 photo swap: white shirt on the cover, standing portrait bottom-right of Beyond the boardroom */
+.cover__photo { background: #77727f; }
+.cover__photo img { object-position: 50% 12%; }
+.people__grid { align-items: end; }
+.people__standing { background: #3a3d44; }
+.people__standing img { object-position: 50% 20%; }
