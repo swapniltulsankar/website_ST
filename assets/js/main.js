@@ -625,19 +625,26 @@
   });
 
   /* HRMS toolkit: open the toolkit when a link is set, otherwise ask for it via Connect */
-  var toolkit = $('#toolkitLink');
-  if (toolkit) {
-    var tkHref = toolkit.getAttribute('data-href');
-    if (tkHref) { toolkit.href = tkHref; toolkit.target = '_blank'; toolkit.rel = 'noopener'; }
-    else {
-      toolkit.addEventListener('click', function () {
-        var card = $$('.engage__card').filter(function (c) { return c.getAttribute('data-topic') === 'HR transformation advisory'; })[0];
-        if (card) pickTopic(card);
-        topicLabel.textContent = 'HRMS evaluation toolkit';
-        var msg = $('#fMsg');
-        if (!msg.value) msg.value = 'Please share the HRMS evaluation toolkit with me.';
-      });
-    }
+  var toolkit = $('#toolkitLink'), tkModal = $('#tkModal');
+  function requestToolkit() {
+    var card = $$('.engage__card').filter(function (c) { return c.getAttribute('data-topic') === 'HR transformation advisory'; })[0];
+    if (card) pickTopic(card);
+    topicLabel.textContent = 'HRMS evaluation toolkit';
+    var msg = $('#fMsg');
+    if (!msg.value) msg.value = 'Please share the HRMS evaluation toolkit with me.';
+  }
+  if (toolkit && tkModal && tkModal.showModal) {
+    toolkit.addEventListener('click', function (e) { e.preventDefault(); tkModal.showModal(); });
+    $('#tkClose').addEventListener('click', function () { tkModal.close(); });
+    tkModal.addEventListener('click', function (e) { if (e.target === tkModal) tkModal.close(); });
+    $('#tkThumb').addEventListener('click', function () {
+      tkModal.close();
+      requestToolkit();
+      $('#connect').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(function () { var f = $('#fName'); if (f) f.focus({ preventScroll: true }); }, 700);
+    });
+  } else if (toolkit) {
+    toolkit.addEventListener('click', requestToolkit);
   }
 
   /* ---------------- copy email ---------------- */

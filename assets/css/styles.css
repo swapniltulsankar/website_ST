@@ -787,3 +787,18 @@ body { font-size: 1.04rem; }
 
 /* Bisleri's official logo file is small (109x41), so keep it near its native size */
 .logo-plate--bisleri img, .jlogo--bisleri img { max-height: 38px; }
+
+/* HRMS toolkit preview modal */
+.tkmodal { width: min(920px, 92vw); max-height: 90vh; padding: 28px; border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.tkmodal::backdrop { background: rgba(10,10,10,.6); backdrop-filter: blur(3px); }
+.tkmodal[open] { animation: tkIn .35s ease; }
+@keyframes tkIn { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+.tkmodal h3 { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 3vw, 2rem); margin: .2em 0 .4em; }
+.tkmodal__lede { margin: 0 0 18px; opacity: .8; max-width: 60ch; }
+.tkmodal__close { position: absolute; top: 10px; right: 14px; font-size: 30px; line-height: 1; background: none; border: 0; color: inherit; cursor: pointer; }
+.tkmodal__thumb { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--border); background: #fff; cursor: pointer; overflow: hidden; }
+.tkmodal__thumb img { display: block; width: 100%; height: auto; transition: transform .5s ease, filter .5s ease; }
+.tkmodal__thumb:hover img, .tkmodal__thumb:focus-visible img { transform: scale(1.02); filter: brightness(.85); }
+.tkmodal__lock { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; background: #121212; color: #fff; font-weight: 600; font-size: .92rem; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.tkmodal__lock svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+@media (max-width: 600px) { .tkmodal { padding: 20px 16px; } .tkmodal__lock { font-size: .78rem; padding: 8px 12px; white-space: normal; text-align: center; width: 86%; } }
