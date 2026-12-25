@@ -147,7 +147,7 @@
     { type: 'Article', theme: 'ob', title: 'The Role of Communication in Organizational Behavior', venue: '', year: '', summary: '', url: '' }
   ];
 
-  var ROLES = ['People Strategist', 'Change Architect', 'Chief People Officer', 'HR Transformation Leader', 'Engineer turned HR Leader'];
+  var ROLES = ['People Strategist', 'People Leader', 'Change Architect', 'Culture Builder', 'Chief People Officer', 'HR Transformation Leader', 'Strategic HR Consultant', 'Trusted Advisor to CEOs', 'Engineer turned HR Leader'];
 
   /* ---------------- theme ---------------- */
   var toggle = $('#themeToggle');
@@ -382,7 +382,8 @@
   var ORG_LOGOS = {
     'Pidilite': 'assets/img/logos/pidilite.png',
     'Metro Brands': 'assets/img/logos/metro-brands.png',
-    'Radhakrishna Foodland': 'assets/img/logos/radhakrishna-foodland.png'
+    'Radhakrishna Foodland': 'assets/img/logos/radhakrishna-foodland.png',
+    'Bisleri': 'assets/img/logos/bisleri.png'
   };
   function orgBadge(org) {
     var src = ORG_LOGOS[org];
@@ -573,31 +574,71 @@
   });
 
   var form = $('#connectForm'), formError = $('#formError');
+  function val(id) { return $(id).value.trim(); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var fields = { name: $('#fName'), email: $('#fEmail'), message: $('#fMsg') };
+    var checks = [
+      ['#fName', function (v) { return v.length > 1; }],
+      ['#fEmail', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }],
+      ['#fPhone', function (v) { return v.replace(/[^\d]/g, '').length >= 8; }],
+      ['#fLinkedIn', function (v) { return !v || /linkedin\.com\//i.test(v); }],
+      ['#fMsg', function (v) { return v.length > 0; }]
+    ];
     var bad = [];
-    Object.keys(fields).forEach(function (k) {
-      var el = fields[k], v = el.value.trim();
-      var ok = v && (k !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+    checks.forEach(function (c) {
+      var el = $(c[0]), ok = c[1](el.value.trim());
       el.parentElement.classList.toggle('is-invalid', !ok);
       if (!ok) bad.push(el);
     });
-    if (bad.length) { formError.textContent = 'Please add your name, a valid email and a short message.'; bad[0].focus(); return; }
+    var consent = $('#fConsent');
+    consent.parentElement.classList.toggle('is-invalid', !consent.checked);
+    if (!consent.checked) bad.push(consent);
+    if (bad.length) {
+      formError.textContent = 'Please add your name, a valid email, a mobile number, your query and your consent. A LinkedIn link must be a linkedin.com address.';
+      bad[0].focus();
+      return;
+    }
     formError.textContent = '';
     var topic = topicLabel.textContent;
-    var mode = (form.querySelector('input[name="mode"]:checked') || {}).value || '';
-    var org = $('#fOrg').value.trim();
-    var body = 'Hello Swapnil,\n\n' + fields.message.value.trim() + '\n\n' +
-      'Topic: ' + topic + '\nPreferred format: ' + mode + '\n' +
-      'Name: ' + fields.name.value.trim() + '\n' + (org ? 'Organisation / role: ' + org + '\n' : '') + 'Email: ' + fields.email.value.trim();
+    var radio = function (n) { return (form.querySelector('input[name="' + n + '"]:checked') || {}).value || ''; };
+    var lines = [
+      ['Topic', topic],
+      ['Name', val('#fName')],
+      ['Designation', val('#fDesig')],
+      ['Organisation', val('#fOrg')],
+      ['City / country', val('#fCity')],
+      ['Email', val('#fEmail')],
+      ['Mobile', val('#fPhone')],
+      ['LinkedIn', val('#fLinkedIn')],
+      ['Preferred format', radio('mode')],
+      ['Best time', radio('when')],
+      ['Found via', val('#fSource')]
+    ].filter(function (l) { return l[1]; }).map(function (l) { return l[0] + ': ' + l[1]; });
+    var body = 'Hello Swapnil,\n\n' + val('#fMsg') + '\n\n---\n' + lines.join('\n');
     var to = $('#copyEmail').getAttribute('data-email');
-    location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(topic + ' – request from ' + fields.name.value.trim()) + '&body=' + encodeURIComponent(body);
+    location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(topic + ' – ' + val('#fName') + (val('#fOrg') ? ', ' + val('#fOrg') : '')) + '&body=' + encodeURIComponent(body);
     showToast('Opening your email app…');
   });
-  $$('input, textarea', form).forEach(function (el) {
+  $$('input, textarea, select', form).forEach(function (el) {
     el.addEventListener('input', function () { el.parentElement.classList.remove('is-invalid'); });
+    el.addEventListener('change', function () { el.parentElement.classList.remove('is-invalid'); });
   });
+
+  /* HRMS toolkit: open the toolkit when a link is set, otherwise ask for it via Connect */
+  var toolkit = $('#toolkitLink');
+  if (toolkit) {
+    var tkHref = toolkit.getAttribute('data-href');
+    if (tkHref) { toolkit.href = tkHref; toolkit.target = '_blank'; toolkit.rel = 'noopener'; }
+    else {
+      toolkit.addEventListener('click', function () {
+        var card = $$('.engage__card').filter(function (c) { return c.getAttribute('data-topic') === 'HR transformation advisory'; })[0];
+        if (card) pickTopic(card);
+        topicLabel.textContent = 'HRMS evaluation toolkit';
+        var msg = $('#fMsg');
+        if (!msg.value) msg.value = 'Please share the HRMS evaluation toolkit with me.';
+      });
+    }
+  }
 
   /* ---------------- copy email ---------------- */
   var toast = $('#toast'), toastT;

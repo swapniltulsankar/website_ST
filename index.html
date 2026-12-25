@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261225-1" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261225-2" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -70,7 +70,6 @@
         </div>
         <div class="cover__grid">
           <div class="cover__copy">
-            <p class="cover__kick reveal">Cover story · Head – Human Resources, Metro Brands Ltd.</p>
             <h1 class="cover__title reveal">
               <span class="cover__name">Swapnil Tulsankar</span>
               on turning <em>boardroom strategy</em> into ground reality.
@@ -117,7 +116,7 @@
           </figure>
         </div>
         <ul class="hero__logos reveal" aria-label="Organisations I have worked with">
-          <li class="logo-plate"><img class="" src="assets/img/logos/metro-brands.png" alt="Metro Brands logo" loading="lazy" /></li><li class="logo-plate"><img class="" src="assets/img/logos/radhakrishna-foodland.png" alt="Radhakrishna Foodland logo" loading="lazy" /></li><li class="logo-plate logo-plate--text">Bisleri</li><li class="logo-plate"><img class="" src="assets/img/logos/pidilite.png" alt="Pidilite logo" loading="lazy" /></li><li class="logo-plate"><img class="" src="assets/img/logos/reliance.png" alt="Reliance logo" loading="lazy" /></li>
+          <li class="logo-plate"><img class="" src="assets/img/logos/metro-brands.png" alt="Metro Brands logo" loading="lazy" /></li><li class="logo-plate"><img class="" src="assets/img/logos/radhakrishna-foodland.png" alt="Radhakrishna Foodland logo" loading="lazy" /></li><li class="logo-plate logo-plate--bisleri"><img class="" src="assets/img/logos/bisleri.png" alt="Bisleri logo" loading="lazy" /></li><li class="logo-plate"><img class="" src="assets/img/logos/pidilite.png" alt="Pidilite logo" loading="lazy" /></li><li class="logo-plate"><img class="" src="assets/img/logos/reliance.png" alt="Reliance logo" loading="lazy" /></li>
         </ul>
       </div>
     </section>
@@ -269,7 +268,7 @@
             </article>
 
             <article class="jpanel" role="tabpanel" id="role-bisleri" aria-labelledby="tab-bisleri" hidden>
-              <header><h3>Head – Human Resources &amp; General Administration</h3><p>Bisleri International Pvt. Ltd., Mumbai · FMCG · Mar 2020 – Oct 2021</p></header>
+              <header><span class="jlogo jlogo--bisleri"><img src="assets/img/logos/bisleri.png" alt="Bisleri logo" loading="lazy" /></span><h3>Head – Human Resources &amp; General Administration</h3><p>Bisleri International Pvt. Ltd., Mumbai · FMCG · Mar 2020 – Oct 2021</p></header>
               <ul class="jlist">
                 <li>Partnered the promoter, directors and CEO on <b>people strategy through COVID</b> (FY 2020–21): manpower planning, customised COVID insurance and policies for on-roll and off-roll staff.</li>
                 <li>Launched <b>“Bisleri ki Internashala”</b>, a first in FMCG: 200+ interns deployed across India by PIN-code mapping to support peak-season sales.</li>
@@ -373,6 +372,15 @@
           <div><strong>Web + Mobile</strong><span>custom HRMS deployments to business specs</span></div>
           <div><strong>Workplace</strong><span>employee champion for Facebook @ Work</span></div>
         </div>
+        <!-- HRMS toolkit: put the toolkit link in data-href (or href) when it is ready -->
+        <a class="toolkit reveal" id="toolkitLink" href="#connect" data-href="" data-topic="HRMS evaluation toolkit">
+          <span class="toolkit__tag">Free resource</span>
+          <span class="toolkit__body">
+            <b>Click here to find the entire HRMS evaluation toolkit.</b>
+            <small>Selection criteria, vendor scorecards and roll-out checklists drawn from four enterprise HRMS implementations.</small>
+          </span>
+          <span class="toolkit__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
     </section>
 
@@ -473,7 +481,7 @@
           </div>
           <p class="kicker reveal" style="margin-top:2.5rem">Industries</p>
           <div class="tool-cloud tool-cloud--alt reveal">
-            <span>FMCG</span><span>Retail</span><span>Food &amp; Beverages</span><span>QSR</span><span>Personal Care</span><span>Manufacturing</span><span>Supply Chain &amp; 3PL/4PL</span><span>Infrastructure</span><span>Start-ups</span>
+            <span>FMCG</span><span>Retail</span><span>Food &amp; Beverages</span><span>QSR</span><span>Personal Care</span><span>Manufacturing</span><span>Supply Chain &amp; 3PL/4PL</span><span>Infrastructure</span><span>Start-ups</span><span class="tool--accent">Strategic Consultancy</span>
           </div>
         </div>
       </div>
@@ -511,10 +519,11 @@
     </section>
 
     <!-- ============ MANTRA ============ -->
-    <section class="mantra" aria-label="Success mantra">
+    <section class="mantra" aria-label="My mission">
       <div class="container">
-        <p class="kicker">My success mantra for HR</p>
-        <p class="mantra__text">Be <em>innovative</em>, so we <span class="word">Grow</span>, <span class="word">Stronger</span>, <span class="word">Together</span>.</p>
+        <p class="kicker">The motto of my HR career</p>
+        <p class="mantra__text">Make HR <span class="word"><em>simple</em></span> and <span class="word"><em>accessible</em></span>.</p>
+        <p class="mantra__sub">This is the mission behind every role I have taken on: policies people can understand, systems they can actually use, and an HR team that is always within reach.</p>
       </div>
     </section>
 
@@ -544,6 +553,10 @@
               <span class="engage__icon" aria-hidden="true">✦</span>
               <span class="engage__body"><b>Speaking &amp; lectures</b><small>Sessions at B-schools, engineering colleges and leadership conferences.</small></span>
             </button>
+            <button type="button" class="engage__card reveal" role="radio" aria-checked="false" data-topic="Leadership role opportunity">
+              <span class="engage__icon" aria-hidden="true">◆</span>
+              <span class="engage__body"><b>Leadership opportunity</b><small>CHRO, CPO or Head of HR roles, and board or advisory positions.</small></span>
+            </button>
             <button type="button" class="engage__card reveal" role="radio" aria-checked="false" data-topic="Mentoring">
               <span class="engage__icon" aria-hidden="true">❖</span>
               <span class="engage__body"><b>Mentoring</b><small>Guidance for HR professionals growing into business partner and leadership roles.</small></span>
@@ -552,32 +565,79 @@
 
           <form class="cform reveal" id="connectForm" novalidate>
             <div class="cform__topic">Topic: <b id="topicLabel">Strategic counsel</b></div>
-            <div class="field">
-              <input id="fName" name="name" type="text" placeholder=" " autocomplete="name" required />
-              <label for="fName">Your name</label>
+
+            <p class="cform__step">About you</p>
+            <div class="cform__row">
+              <div class="field">
+                <input id="fName" name="name" type="text" placeholder=" " autocomplete="name" required />
+                <label for="fName">Full name *</label>
+              </div>
+              <div class="field">
+                <input id="fDesig" name="designation" type="text" placeholder=" " autocomplete="organization-title" />
+                <label for="fDesig">Designation</label>
+              </div>
+            </div>
+            <div class="cform__row">
+              <div class="field">
+                <input id="fOrg" name="org" type="text" placeholder=" " autocomplete="organization" />
+                <label for="fOrg">Organisation</label>
+              </div>
+              <div class="field">
+                <input id="fCity" name="city" type="text" placeholder=" " autocomplete="address-level2" />
+                <label for="fCity">City and country</label>
+              </div>
+            </div>
+
+            <p class="cform__step">How to reach you</p>
+            <div class="cform__row">
+              <div class="field">
+                <input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email" required />
+                <label for="fEmail">Email ID *</label>
+              </div>
+              <div class="field">
+                <input id="fPhone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required />
+                <label for="fPhone">Mobile number with country code *</label>
+              </div>
             </div>
             <div class="field">
-              <input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email" required />
-              <label for="fEmail">Email</label>
-            </div>
-            <div class="field">
-              <input id="fOrg" name="org" type="text" placeholder=" " autocomplete="organization" />
-              <label for="fOrg">Organisation and role (optional)</label>
+              <input id="fLinkedIn" name="linkedin" type="url" placeholder=" " autocomplete="url" />
+              <label for="fLinkedIn">LinkedIn profile URL</label>
             </div>
             <fieldset class="modes">
               <legend>Preferred format</legend>
               <label><input type="radio" name="mode" value="Video call" checked /><span>Video call</span></label>
               <label><input type="radio" name="mode" value="Phone call" /><span>Phone call</span></label>
               <label><input type="radio" name="mode" value="In person (Mumbai)" /><span>In person</span></label>
+              <label><input type="radio" name="mode" value="Email" /><span>Email</span></label>
             </fieldset>
+            <fieldset class="modes">
+              <legend>Best time to reach you</legend>
+              <label><input type="radio" name="when" value="Morning" checked /><span>Morning</span></label>
+              <label><input type="radio" name="when" value="Afternoon" /><span>Afternoon</span></label>
+              <label><input type="radio" name="when" value="Evening" /><span>Evening</span></label>
+            </fieldset>
+
+            <p class="cform__step">Your query</p>
             <div class="field">
               <textarea id="fMsg" name="message" rows="4" placeholder=" " required></textarea>
-              <label for="fMsg">What would you like to discuss?</label>
+              <label for="fMsg">What would you like to discuss? *</label>
             </div>
+            <div class="field field--select">
+              <select id="fSource" name="source">
+                <option value="">Select one (optional)</option>
+                <option>LinkedIn</option>
+                <option>Referral</option>
+                <option>Conference or talk</option>
+                <option>Search engine</option>
+                <option>Other</option>
+              </select>
+              <label for="fSource">How did you find me?</label>
+            </div>
+            <label class="consent"><input type="checkbox" id="fConsent" required /><span>I agree to be contacted about this query on the details above. *</span></label>
             <p class="cform__error" id="formError" role="alert"></p>
             <button type="submit" class="btn btn--primary cform__submit"><span>Send request</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            <p class="cform__note">This opens your email app with the message ready to send.</p>
+            <p class="cform__note">This opens your email app with all your details ready to send.</p>
           </form>
         </div>
 
@@ -592,7 +652,7 @@
           </button>
           <div class="ccard ccard--static reveal">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <span><b>Based in</b><small>Mumbai, India · English, Hindi, Marathi</small></span>
+            <span><b>Based in</b><small>Mumbai, India</small></span>
           </div>
         </div>
       </div>
@@ -618,6 +678,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/main.js?v=20261225-1" defer></script>
+  <script src="assets/js/main.js?v=20261225-2" defer></script>
 </body>
 </html>
