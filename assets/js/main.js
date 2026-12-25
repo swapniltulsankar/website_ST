@@ -379,12 +379,21 @@
   window.addEventListener('resize', function () { moveIndicator($('.jtab.is-active')); });
 
   /* ---------------- projects ---------------- */
+  var ORG_LOGOS = {
+    'Pidilite': 'assets/img/logos/pidilite.png',
+    'Metro Brands': 'assets/img/logos/metro-brands.png',
+    'Radhakrishna Foodland': 'assets/img/logos/radhakrishna-foodland.png'
+  };
+  function orgBadge(org) {
+    var src = ORG_LOGOS[org];
+    return src ? '<span class="pcard__logo"><img src="' + src + '" alt="' + esc(org) + ' logo" loading="lazy" /></span>' : '<span class="pcard__org">' + esc(org) + '</span>';
+  }
   var grid = $('#projectGrid');
   var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   grid.innerHTML = PROJECTS.map(function (p) {
     return '<button type="button" class="pcard" data-cat="' + p.cat + '" data-id="' + p.id + '">' +
-      '<span class="pcard__top"><span class="pcard__tag">' + esc(p.tag) + '</span><span class="pcard__org">' + esc(p.org) + '</span></span>' +
+      '<span class="pcard__top"><span class="pcard__tag">' + esc(p.tag) + '</span>' + orgBadge(p.org) + '</span>' +
       '<span class="pcard__metric">' + esc(p.metric) + '</span><span class="pcard__metric-label">' + esc(p.metricLabel) + '</span>' +
       '<h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p>' +
       '<span class="pcard__more">Read the case ' + arrow + '</span></button>';
