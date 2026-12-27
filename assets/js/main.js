@@ -73,16 +73,16 @@
       impact: ['Structured sales development pathway.', 'L&D strategy linked to line managers\' goals.']
     },
     {
-      id: 'hrms', cat: 'digital', tag: 'HR digital', org: 'Four organisations',
-      metric: '4', metricLabel: 'HRMS roll-outs',
+      id: 'hrms', cat: 'digital', tag: 'HR digital', org: 'Reliance & Pidilite & Bisleri & Radhakrishna Foodland',
+      metric: '5', metricLabel: 'HRMS roll-outs',
       title: 'HRMS evaluation & implementation',
       summary: 'Evaluated and deployed a fit-for-purpose HRMS in every role since 2006.',
       context: 'Each organisation needed systems that matched its scale and processes, on web and mobile.',
-      approach: ['SAP HR at Reliance Energy (2006).', 'SuccessFactors, four strategic modules in eight months, then Formula HR at Pidilite (2015).', 'Darwinbox at Bisleri (2020).', 'Eazework at Radhakrishna Foodland (2023).', 'Designed end-to-end integration: data flows, process-to-application mapping and a common data object model.'],
+      approach: ['SAP HR at Reliance Energy (2006).', 'SAP SuccessFactors at Pidilite (2015): four strategic modules in eight months.', 'Formula HR, now Workline, at Pidilite (2016).', 'Darwinbox at Bisleri (2020).', 'Eazework at Radhakrishna Foodland (2023).', 'Designed end-to-end integration: data flows, process-to-application mapping and a common data object model.'],
       impact: ['HR moved to the front of business discussions.', 'Customised HRMS deployed to business specifications on web and mobile.']
     },
     {
-      id: 'bot', cat: 'digital', tag: 'HR digital', org: 'Pidilite & beyond',
+      id: 'bot', cat: 'digital', tag: 'HR digital', org: 'Pidilite',
       metric: '2 FTE', metricLabel: 'monthly cost saved',
       title: 'AI HR chatbot',
       summary: 'Rolled out AI-based HR chatbots for employee queries across HR processes.',
@@ -100,7 +100,7 @@
       impact: ['Compliant, motivating pay design across 1,100+ stores, warehouses and corporate office.']
     },
     {
-      id: 'pms', cat: 'reward', tag: 'Performance', org: 'Radhakrishna & Bisleri',
+      id: 'pms', cat: 'reward', tag: 'Performance', org: 'Radhakrishna Foodland & Bisleri',
       metric: 'Pay for', metricLabel: 'performance',
       title: 'Performance management & sales incentives',
       summary: 'Built KRA/KPI-led performance systems and incentive schemes in two consecutive roles.',
@@ -109,7 +109,7 @@
       impact: ['A pay-for-performance culture established in two organisations.', 'Incentives aligned to go-to-market and growth strategy.']
     },
     {
-      id: 'ir', cat: 'ir', tag: 'Industrial relations', org: 'Bisleri & Radhakrishna',
+      id: 'ir', cat: 'ir', tag: 'Industrial relations', org: 'Bisleri & Radhakrishna Foodland',
       metric: '3 + 1', metricLabel: 'settlements signed',
       title: 'Union negotiations & Voluntary Retirement Scheme',
       summary: 'Negotiated charters of demand and long-term settlements while keeping relations harmonious.',
@@ -383,11 +383,16 @@
     'Pidilite': 'assets/img/logos/pidilite.png',
     'Metro Brands': 'assets/img/logos/metro-brands.png',
     'Radhakrishna Foodland': 'assets/img/logos/radhakrishna-foodland.png',
-    'Bisleri': 'assets/img/logos/bisleri.png'
+    'Bisleri': 'assets/img/logos/bisleri.png',
+    'Reliance': 'assets/img/logos/reliance.png'
   };
   function orgBadge(org) {
-    var src = ORG_LOGOS[org];
-    return src ? '<span class="pcard__logo"><img src="' + src + '" alt="' + esc(org) + ' logo" loading="lazy" /></span>' : '<span class="pcard__org">' + esc(org) + '</span>';
+    var names = String(org).split(' & ');
+    var known = names.every(function (n) { return ORG_LOGOS[n]; });
+    if (!known) return '<span class="pcard__org">' + esc(org) + '</span>';
+    return '<span class="pcard__logos">' + names.map(function (n) {
+      return '<span class="pcard__logo"><img src="' + ORG_LOGOS[n] + '" alt="' + esc(n) + ' logo" loading="lazy" /></span>';
+    }).join('') + '</span>';
   }
   var grid = $('#projectGrid');
   var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -625,26 +630,91 @@
   });
 
   /* HRMS toolkit: open the toolkit when a link is set, otherwise ask for it via Connect */
-  var toolkit = $('#toolkitLink'), tkModal = $('#tkModal');
-  function requestToolkit() {
+  /* ---------------- research tabs + toolkits ----------------
+     To make a toolkit live, put its link in `url`. Until then a click
+     shows the preview and leads to the Connect form. */
+  var TOOLKITS = [
+    { id: 'hrms', name: 'HRMS Evaluation Toolkit', what: 'HRMS evaluation', tag: 'Free resource', blurb: 'Module-by-module requirements, vendor scoring and commercials from five enterprise HRMS implementations.', img: 'assets/img/hrms-toolkit-preview.jpg', url: '' },
+    { id: 'offer', name: 'OfferCraft', what: 'Offer letter generation engine', blurb: 'Turn candidate and salary details into a branded offer letter with the full CTC annexure, in one click.', img: 'assets/img/toolkits/offer.jpg', url: '' },
+    { id: 'ctc', name: 'PayClear', what: 'CTC calculator', blurb: 'See exactly how CTC becomes take-home pay: PF, ESIC, gratuity and tax under both regimes.', img: 'assets/img/toolkits/ctc.jpg', url: '' },
+    { id: 'time', name: 'TimeWise', what: 'Time management tool', blurb: 'Plan the week around what matters with a priority matrix, planner and focus-hour tracker.', img: 'assets/img/toolkits/time.jpg', url: '' },
+    { id: 'ats', name: 'TalentTrack', what: 'Applicant tracking system', blurb: 'Follow every candidate from application to joining, with stages, scorecards and offer tracking.', img: 'assets/img/toolkits/ats.jpg', url: '' },
+    { id: 'dms', name: 'DocVault', what: 'Document management system', blurb: 'Keep every employee document in one secure place, with expiry alerts and role-based access.', img: 'assets/img/toolkits/dms.jpg', url: '' },
+    { id: 'bot', name: 'PolicyPal', what: 'HR policy chatbot', blurb: 'Employees ask a policy question and get an instant, accurate answer, any time of day.', img: 'assets/img/toolkits/bot.jpg', url: '' },
+    { id: 'jd', name: 'RoleScope', what: 'Job description and evaluation', blurb: 'Write clear job descriptions and evaluate roles into grades with a point-factor method.', img: 'assets/img/toolkits/jd.jpg', url: '' },
+    { id: 'cv', name: 'CV Lens', what: 'CV analyser', blurb: 'Read a CV against the role: skills fit, gaps, highlights and a shortlist-ready summary.', img: 'assets/img/toolkits/cv.jpg', url: '' },
+    { id: 'soon', name: 'Next in the lab', what: 'Coming soon', blurb: 'More tools are on the way. Tell me which HR problem you would like a toolkit for.', img: '', url: '', soon: true }
+  ];
+  var tkGrid = $('#toolkitGrid');
+  if (tkGrid) {
+    tkGrid.innerHTML = TOOLKITS.map(function (t, i) {
+      var num = ('0' + (i + 1)).slice(-2);
+      var inner = '<span class="tkcard__num">' + num + '</span>' +
+        (t.tag ? '<span class="tkcard__tag">' + esc(t.tag) + '</span>' : '') +
+        '<span class="tkcard__what">' + esc(t.what) + '</span>' +
+        '<strong class="tkcard__name">' + esc(t.name) + '</strong>' +
+        '<span class="tkcard__blurb">' + esc(t.blurb) + '</span>' +
+        '<span class="tkcard__go">' + (t.soon ? 'Suggest a toolkit' : (t.url ? 'Open toolkit' : 'Preview')) + ' ' + arrow + '</span>';
+      var cls = 'tkcard reveal' + (t.soon ? ' tkcard--soon' : '') + (t.id === 'hrms' ? ' tkcard--feature' : '');
+      return t.url
+        ? '<a class="' + cls + '" href="' + esc(t.url) + '" target="_blank" rel="noopener">' + inner + '</a>'
+        : '<button type="button" class="' + cls + '" data-tk="' + t.id + '">' + inner + '</button>';
+    }).join('');
+  }
+
+  var rtabs = $$('.rtab');
+  function showRPanel(id) {
+    rtabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    });
+    $$('.rpanel').forEach(function (p) {
+      var on = p.id === id; p.hidden = !on; p.classList.toggle('is-active', on);
+      if (on) $$('.reveal', p).forEach(function (el) { el.classList.add('is-in'); });
+    });
+  }
+  rtabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showRPanel(t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var n = rtabs[(i + (e.key === 'ArrowRight' ? 1 : rtabs.length - 1)) % rtabs.length];
+      n.focus(); n.click();
+    });
+  });
+  if (location.hash === '#toolkits') { showRPanel('rpanel-toolkits'); }
+
+  var tkModal = $('#tkModal'), tkCurrent = null;
+  function requestToolkit(t) {
     var card = $$('.engage__card').filter(function (c) { return c.getAttribute('data-topic') === 'HR transformation advisory'; })[0];
     if (card) pickTopic(card);
-    topicLabel.textContent = 'HRMS evaluation toolkit';
+    var topic = t.soon ? 'Toolkit suggestion' : t.name + ' (' + t.what + ')';
+    topicLabel.textContent = topic;
     var msg = $('#fMsg');
-    if (!msg.value) msg.value = 'Please share the HRMS evaluation toolkit with me.';
+    if (!msg.value || /^Please share|^I would like a toolkit/.test(msg.value)) {
+      msg.value = t.soon ? 'I would like a toolkit for: ' : 'Please share the ' + t.name + ' toolkit (' + t.what + ') with me.';
+    }
+    $('#connect').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(function () { var f = $('#fName'); if (f) f.focus({ preventScroll: true }); }, 700);
   }
-  if (toolkit && tkModal && tkModal.showModal) {
-    toolkit.addEventListener('click', function (e) { e.preventDefault(); tkModal.showModal(); });
+  function openToolkit(t) {
+    if (t.soon || !tkModal || !tkModal.showModal) { requestToolkit(t); return; }
+    tkCurrent = t;
+    $('#tkKicker').textContent = t.what;
+    $('#tkTitle').textContent = t.name;
+    $('#tkLede').textContent = t.blurb + ' Access is shared on request.';
+    var img = $('#tkImg'); img.src = t.img; img.alt = 'Preview of ' + t.name + ', ' + t.what;
+    $('#tkCta').textContent = 'Preview only. Click to request ' + t.name;
+    tkModal.showModal();
+  }
+  if (tkGrid) tkGrid.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-tk]'); if (!btn) return;
+    var t = TOOLKITS.filter(function (x) { return x.id === btn.getAttribute('data-tk'); })[0];
+    if (t) openToolkit(t);
+  });
+  if (tkModal) {
     $('#tkClose').addEventListener('click', function () { tkModal.close(); });
     tkModal.addEventListener('click', function (e) { if (e.target === tkModal) tkModal.close(); });
-    $('#tkThumb').addEventListener('click', function () {
-      tkModal.close();
-      requestToolkit();
-      $('#connect').scrollIntoView({ behavior: 'smooth' });
-      setTimeout(function () { var f = $('#fName'); if (f) f.focus({ preventScroll: true }); }, 700);
-    });
-  } else if (toolkit) {
-    toolkit.addEventListener('click', requestToolkit);
+    $('#tkThumb').addEventListener('click', function () { tkModal.close(); if (tkCurrent) requestToolkit(tkCurrent); });
   }
 
   /* ---------------- copy email ---------------- */

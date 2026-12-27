@@ -802,3 +802,40 @@ body { font-size: 1.04rem; }
 .tkmodal__lock { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; background: #121212; color: #fff; font-weight: 600; font-size: .92rem; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
 .tkmodal__lock svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 @media (max-width: 600px) { .tkmodal { padding: 20px 16px; } .tkmodal__lock { font-size: .78rem; padding: 8px 12px; white-space: normal; text-align: center; width: 86%; } }
+
+/* Research and toolkit tabs */
+.rtabs { display: inline-flex; gap: 0; margin: 1.6rem 0 2rem; border: 1px solid var(--border); }
+.rtab { font: inherit; font-weight: 600; padding: .8rem 1.5rem; background: transparent; color: var(--muted); border: 0; cursor: pointer; position: relative; transition: color .3s, background .3s; }
+.rtab + .rtab { border-left: 1px solid var(--border); }
+.rtab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--accent); transform: scaleX(0); transition: transform .4s var(--ease); }
+.rtab:hover { color: var(--text); }
+.rtab.is-active { color: var(--text); background: var(--surface); }
+.rtab.is-active::after { transform: scaleX(1); }
+.rpanel.is-active { animation: tkIn .45s ease; }
+.toolkits__intro { color: var(--muted); margin: 0 0 1.6rem; max-width: 60ch; }
+.toolkits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.tkcard { font: inherit; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: .45rem; cursor: pointer; position: relative; overflow: hidden; transition: transform .4s var(--ease-spring), box-shadow .3s, border-color .3s; }
+.tkcard::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.tkcard:hover, .tkcard:focus-visible { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--accent); border-color: var(--text); }
+.tkcard:hover::before { transform: scaleX(1); }
+.tkcard__num { font-family: 'Playfair Display', serif; font-size: 2rem; line-height: 1; color: var(--accent); }
+.tkcard__tag { position: absolute; top: 1.3rem; right: 1.3rem; font-size: .72rem; font-weight: 600; padding: .3rem .6rem; background: var(--accent); color: #fff; }
+.tkcard__what { font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .5rem; }
+.tkcard__name { font-family: 'Playfair Display', serif; font-size: 1.45rem; line-height: 1.15; }
+.tkcard__blurb { font-size: .9rem; color: var(--muted); line-height: 1.55; flex: 1; }
+.tkcard__go { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; font-size: .88rem; color: var(--accent); margin-top: .6rem; }
+.tkcard__go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .3s; }
+.tkcard:hover .tkcard__go svg { transform: translateX(4px); }
+.tkcard--feature { grid-column: span 2; background: var(--text); color: var(--bg); border-color: var(--text); }
+.tkcard--feature .tkcard__what, .tkcard--feature .tkcard__blurb { color: color-mix(in srgb, var(--bg) 75%, transparent); }
+.tkcard--soon { border-style: dashed; background: transparent; }
+.pcard__logos { display: inline-flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.pcard__logos .pcard__logo { height: 30px; padding: 3px 6px; }
+.pcard__logos .pcard__logo img { max-height: 22px; max-width: 76px; }
+.hrms__track { grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.hrms__item h3 small { font-family: inherit; font-size: .78rem; font-weight: 400; color: var(--muted); }
+.mantra__tag { font-weight: 600; font-size: 1.12rem; margin: 1.5rem auto 0; color: #fff; }
+.mantra__sub { margin-top: .2rem !important; font-style: italic; }
+@media (max-width: 1020px) { .toolkits { grid-template-columns: repeat(2, 1fr); } .hrms__track { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .toolkits, .hrms__track { grid-template-columns: 1fr; } .tkcard--feature { grid-column: auto; } .rtab { padding: .7rem 1rem; } }
+.hrms__item h3 small { display: block; margin-top: .2rem; }
